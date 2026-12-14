@@ -1,0 +1,35 @@
+# Use together with root compose.yaml. A dedicated, fixed internal proxy address
+# is trusted by the Go rate limiter, never an arbitrary client-supplied header.
+services:
+  app:
+    environment:
+      CIVORA_ORIGIN: "https://${CIVORA_DOMAIN:?Set CIVORA_DOMAIN to a DNS hostname}"
+      CIVORA_TRUSTED_PROXY_CIDR: "172.30.178.6/32"
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      CIVORA_DOMAIN: "${CIVORA_DOMAIN:?Set CIVORA_DOMAIN to a DNS hostname}"
+    volumes:
+      - ./ops/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports: ["80:80", "443:443", "443:443/udp"]
+    networks:
+      edge:
+        ipv4_address: 172.30.178.6
+    logging:
+      options:
+        max-size: 10m
+        max-file: "4"
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.178.0/29
+volumes:
+  caddy_data: {}
+  caddy_config: {}

@@ -1,0 +1,41 @@
+/* Supplement the original shell only where the live controls need extra room. */
+.portal-search .field { gap: 10px; }
+.portal-search .search-result-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.portal-search .search-result-item strong { display: block; color: var(--ink-900); font-size: var(--text-sm); }
+.portal-search .search-result-item small, .portal-search .search-result-list p {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--ink-500);
+}
+.portal-search .search-result-list p { padding: 14px; }
+body.is-landing .topbar .topbar-actions .landing-cta-btn { padding: 0 var(--s-5); }
+body.is-landing :is(#sec-layanan, #sec-bukti, #sec-mulai) { scroll-margin-top: var(--topbar-h); }
+@media (max-width: 365px) {
+  body.is-landing .topbar .topbar-actions .landing-cta-btn { padding: 0 10px; }
+  .mobile-bottom-nav .mob-nav-item { white-space: normal; }
+}
+#sec-bukti .drb-news-item { position: relative; }
+#sec-bukti .landing-illustration {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 2px 7px;
+  border-radius: 8px;
+  color: white;
+  background: rgb(11 31 58 / 80%);
+  font-size: 10px;
+  font-weight: 600;
+}
+#sec-bukti .one-story { grid-template-columns: minmax(0, 1fr); }
+#sec-bukti .one-story .drb-news-list { display: none; }
+#land-map .landing-map-pin {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--teal-700);
+  border: 2px solid white;
+  box-shadow: var(--shadow-card);
+  font-weight: 800;
+}

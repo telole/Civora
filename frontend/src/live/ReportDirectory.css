@@ -1,0 +1,56 @@
+/* Directory-specific adjustments to the original CIVORA styles. */
+.ri-directory .dir-filter-count{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:8px}
+.ri-directory .ri-reset{background:none;border:none}
+.ri-directory .ri-links{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-bottom:16px;font-size:var(--text-sm)}
+.ri-directory .ri-links:last-child{margin:20px 0 0}
+.ri-directory .ri-links button{margin-left:auto}
+.ri-directory .ri-gallery,.ri-directory .ri-gallery-info{display:flex;flex-direction:column}
+.ri-directory .ri-gallery-info{padding:var(--s-4);gap:8px;flex:1}
+.ri-directory .ri-gallery-info h2{font-size:var(--text-base);line-height:1.35}
+.ri-directory .ri-gallery-info .svc-foot{margin-top:auto}
+.ri-directory .ri-gallery-media{aspect-ratio:16/9;background:var(--surface-panel);border-bottom:1px solid var(--border-hairline);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.ri-directory .ri-gallery-media,.ri-directory .ri-gallery-info p{font-size:var(--text-xs);color:var(--ink-500)}
+.ri-directory .ri-gallery-media img{width:100%;height:100%;object-fit:cover;display:block}
+.ri-directory .badge{white-space:normal}
+.ri-analytics .bar-row{display:block;color:inherit}
+@media(max-width:480px){
+  .ri-directory .rep-sketch-top,.ri-directory .rep-sketch-top-left{gap:4px}
+  .ri-directory .rep-sketch-top .dossier-code{font-size:10px;padding-inline:4px;letter-spacing:-.02em}
+}
+
+/* Reuse the full-viewport #peta shell and the mockup's responsive map sheet.
+   All geographic markers represent district centers, not individual addresses. */
+.ri-map .map-stage{min-width:0}
+.ri-map #map-status{min-width:156px}
+.ri-map #main-map .rp-marker{border:none;background:none;box-shadow:none}
+.ri-map .civ-pin-inner svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ri-map .ri-mixed-pin{background:var(--navy-700)}
+.ri-map.ri-paused .civ-pin-pulse{animation:none;opacity:.85;transform:translate(-50%,-50%) scale(1.18)}
+.ri-map .ri-intensity{pointer-events:none;background:radial-gradient(circle,var(--ri-core),rgba(132,204,22,.4) 45%,transparent 70%)}
+.ri-map .ri-low{--ri-core:#22c55ebf}
+.ri-map .ri-medium{--ri-core:#facc15e6}
+.ri-map .ri-high{--ri-core:#dc2626fa}
+.ri-map .ri-map-alert{position:absolute;bottom:24px;left:10px;right:10px;z-index:2;background:#fffe;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font:500 11px/1.4 var(--font-sans);pointer-events:none}
+.ri-map .map-layers-ctrl{max-height:calc(100% - 24px)}
+.ri-map .map-layers-fab{flex:none}
+.ri-map .map-layers-popover{overflow-y:auto;overscroll-behavior:contain}
+.ri-map .ri-focus{padding:0;background:none;border:none;font:inherit;letter-spacing:inherit;text-align:left;overflow-wrap:anywhere;color:inherit}
+.ri-map .ri-focus:hover{text-decoration:underline}
+.ri-map .ri-map-row-links{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.ri-map .ri-map-row-links .prose-link{font-size:var(--text-xs);flex:none}
+.ri-map .ri-map-thumb{display:grid;place-items:center}
+.ri-map .ri-map-thumb span{display:grid}
+.ri-map .ri-empty{padding:24px 16px;text-align:center}
+.ri-map .ri-empty h2{font-size:var(--text-base);margin-bottom:6px}
+.ri-map .ri-empty p{margin:0 auto 12px}
+.ri-map .sheet-list>*{flex-shrink:0}
+.ri-map .sheet-list>.ri-mobile{margin:10px auto}
+@media(min-width:1024px){.ri-map .ri-mobile{display:none}}
+@media(max-width:1023px){
+  .ri-map .ri-desktop{display:none}
+  .ri-map .filter-strip,.ri-map .map-legend,.ri-map .map-legend-items{flex-wrap:nowrap}
+  .ri-map .map-legend,.ri-map .filter-strip{overflow-x:auto;flex-shrink:0}
+  .ri-map .filter-strip>*,.ri-map .map-legend>*{flex-shrink:0}
+  .ri-map #map-reset-filter{order:-1}
+}
+@media(prefers-reduced-motion:reduce){.ri-map .civ-pin-pulse{animation:none}}
