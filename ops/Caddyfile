@@ -1,0 +1,13 @@
+{$CIVORA_DOMAIN} {
+	encode zstd gzip
+	header {
+		-Server
+		Strict-Transport-Security "max-age=86400"
+	}
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy app:8080 {
+		header_up X-Real-IP {remote_host}
+	}
+}

@@ -1,0 +1,323 @@
+[
+  {
+    "district": "Kec. Banyumanik",
+    "kelurahan": [
+      "Banyumanik",
+      "Gedawang",
+      "Jabungan",
+      "Ngesrep",
+      "Padangsari",
+      "Pedalangan",
+      "Pudakpayung",
+      "Srondol Kulon",
+      "Srondol Wetan",
+      "Sumurboto",
+      "Tinjomoyo"
+    ],
+    "center": [
+      -7.0665,
+      110.4152
+    ]
+  },
+  {
+    "district": "Kec. Candisari",
+    "kelurahan": [
+      "Candi",
+      "Jatingaleh",
+      "Jomblang",
+      "Kaliwiru",
+      "Karanganyar Gunung",
+      "Tegalsari",
+      "Wonotingal"
+    ],
+    "center": [
+      -7.0124,
+      110.4256
+    ]
+  },
+  {
+    "district": "Kec. Gajahmungkur",
+    "kelurahan": [
+      "Bendan Duwur",
+      "Bendan Ngisor",
+      "Bendungan",
+      "Gajahmungkur",
+      "Karangrejo",
+      "Lempongsari",
+      "Petompon",
+      "Sampangan"
+    ],
+    "center": [
+      -7.0074,
+      110.4021
+    ]
+  },
+  {
+    "district": "Kec. Gayamsari",
+    "kelurahan": [
+      "Gayamsari",
+      "Kaligawe",
+      "Pandean Lamper",
+      "Sambirejo",
+      "Sawahbesar",
+      "Siwalan",
+      "Tambakrejo"
+    ],
+    "center": [
+      -6.9937,
+      110.4494
+    ]
+  },
+  {
+    "district": "Kec. Genuk",
+    "kelurahan": [
+      "Bangetayu Kulon",
+      "Bangetayu Wetan",
+      "Banjardowo",
+      "Gebangsari",
+      "Genuksari",
+      "Karangroto",
+      "Kudu",
+      "Muktiharjo Lor",
+      "Penggaron Lor",
+      "Sembungharjo",
+      "Terboyo Kulon",
+      "Terboyo Wetan",
+      "Trimulyo"
+    ],
+    "center": [
+      -6.9636,
+      110.4785
+    ]
+  },
+  {
+    "district": "Kec. Gunungpati",
+    "kelurahan": [
+      "Cepoko",
+      "Gunungpati",
+      "Jatirejo",
+      "Kalisegoro",
+      "Kandri",
+      "Mangunsari",
+      "Ngijo",
+      "Nongkosawit",
+      "Pakintelan",
+      "Patemon",
+      "Plalangan",
+      "Pongangan",
+      "Sadeng",
+      "Sekaran",
+      "Sukorejo",
+      "Sumurejo"
+    ],
+    "center": [
+      -7.0922,
+      110.3712
+    ]
+  },
+  {
+    "district": "Kec. Mijen",
+    "kelurahan": [
+      "Bubakan",
+      "Cangkiran",
+      "Jatibarang",
+      "Jatisari",
+      "Karangmalang",
+      "Kedungpane",
+      "Mijen",
+      "Ngadirgo",
+      "Pesantren",
+      "Polaman",
+      "Purwosari",
+      "Tambangan",
+      "Wonolopo",
+      "Wonoplumbon"
+    ],
+    "center": [
+      -7.0685,
+      110.3125
+    ]
+  },
+  {
+    "district": "Kec. Ngaliyan",
+    "kelurahan": [
+      "Bambankerep",
+      "Bringin",
+      "Gondoriyo",
+      "Kalipancur",
+      "Ngaliyan",
+      "Podorejo",
+      "Purwoyoso",
+      "Tambakaji",
+      "Wates",
+      "Wonosari"
+    ],
+    "center": [
+      -6.9978,
+      110.3492
+    ]
+  },
+  {
+    "district": "Kec. Pedurungan",
+    "kelurahan": [
+      "Gemah",
+      "Kalicari",
+      "Muktiharjo Kidul",
+      "Palebon",
+      "Pedurungan Kidul",
+      "Pedurungan Lor",
+      "Pedurungan Tengah",
+      "Penggaron Kidul",
+      "Plamongan Sari",
+      "Tlogomulyo",
+      "Tlogosari Kulon",
+      "Tlogosari Wetan"
+    ],
+    "center": [
+      -6.9936,
+      110.4612
+    ]
+  },
+  {
+    "district": "Kec. Semarang Barat",
+    "kelurahan": [
+      "Bojongsalaman",
+      "Bongsari",
+      "Cabean",
+      "Gisikdrono",
+      "Kalibanteng Kidul",
+      "Kalibanteng Kulon",
+      "Karangayu",
+      "Kembangarum",
+      "Krapyak",
+      "Krobokan",
+      "Manyaran",
+      "Ngemplak Simongan",
+      "Salamanmloyo",
+      "Tambakharjo",
+      "Tawang Mas",
+      "Tawangsari"
+    ],
+    "center": [
+      -6.9881,
+      110.3865
+    ]
+  },
+  {
+    "district": "Kec. Semarang Selatan",
+    "kelurahan": [
+      "Barusari",
+      "Bulustalan",
+      "Lamper Kidul",
+      "Lamper Lor",
+      "Lamper Tengah",
+      "Mugassari",
+      "Peterongan",
+      "Pleburan",
+      "Randusari",
+      "Wonodri"
+    ],
+    "center": [
+      -6.9958,
+      110.4215
+    ]
+  },
+  {
+    "district": "Kec. Semarang Tengah",
+    "kelurahan": [
+      "Bangunharjo",
+      "Brumbungan",
+      "Gabahan",
+      "Jagalan",
+      "Karangkidul",
+      "Kauman",
+      "Kembangsari",
+      "Kranggan",
+      "Miroto",
+      "Pandansari",
+      "Pekunden",
+      "Pendrikan Kidul",
+      "Pendrikan Lor",
+      "Purwodinatan",
+      "Sekayu"
+    ],
+    "center": [
+      -6.9852,
+      110.4178
+    ]
+  },
+  {
+    "district": "Kec. Semarang Timur",
+    "kelurahan": [
+      "Bugangan",
+      "Karangtempel",
+      "Karangturi",
+      "Kebonagung",
+      "Kemijen",
+      "Mlatibaru",
+      "Mlatiharjo",
+      "Rejomulyo",
+      "Rejosari",
+      "Sarirejo"
+    ],
+    "center": [
+      -6.9835,
+      110.4352
+    ]
+  },
+  {
+    "district": "Kec. Semarang Utara",
+    "kelurahan": [
+      "Bandarharjo",
+      "Bulu Lor",
+      "Dadapsari",
+      "Kuningan",
+      "Panggung Kidul",
+      "Panggung Lor",
+      "Plombokan",
+      "Purwosari",
+      "Tanjung Mas"
+    ],
+    "center": [
+      -6.9642,
+      110.4138
+    ]
+  },
+  {
+    "district": "Kec. Tembalang",
+    "kelurahan": [
+      "Bulusan",
+      "Jangli",
+      "Kedungmundu",
+      "Kramas",
+      "Mangunharjo",
+      "Meteseh",
+      "Rowosari",
+      "Sambiroto",
+      "Sendangguwo",
+      "Sendangmulyo",
+      "Tandang",
+      "Tembalang"
+    ],
+    "center": [
+      -7.0548,
+      110.4392
+    ]
+  },
+  {
+    "district": "Kec. Tugu",
+    "kelurahan": [
+      "Jerakah",
+      "Karanganyar",
+      "Mangkang Kulon",
+      "Mangkang Wetan",
+      "Mangunharjo",
+      "Randu Garut",
+      "Tugurejo"
+    ],
+    "center": [
+      -6.9762,
+      110.3358
+    ]
+  }
+]

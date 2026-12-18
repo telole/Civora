@@ -1,0 +1,67 @@
+/* Inherit the mockup's .wiz-*, .dossier-*, .compare-* and .timeline rules.
+   These additions cover real IDs, private fields, server errors and attachments. */
+.rf-wizard, .rf-dossier, .rf-modal { overflow-wrap: anywhere; }
+.rf-wizard .btn, .rf-dossier .btn, .rf-modal .btn { white-space: normal; max-width: 100%; }
+.rf-wizard .field, .rf-modal .field, .rf-dossier .panel, .rf-dossier .grid-12 > * { min-width: 0; }
+.rf-wizard .wiz-header h1:focus { outline: none; }
+.rf-wizard #wiz-draft-status { border: 0; padding: 0; background: none; }
+.rf-wizard #wiz-draft-status:focus-visible { outline: 2px solid var(--navy-700); outline-offset: 3px; }
+.rf-wizard .wiz-emergency-note a { color: inherit; text-decoration: underline; }
+.rf-wizard .wiz-map-head .field-label { margin: 0; }
+.rf-wizard .wiz-photo-preview img { max-width: 100%; }
+.rf-wizard .wiz-photo-meta { flex-basis: 140px; }
+.rf-wizard .rf-error { margin: 0 var(--s-5) var(--s-4); }
+.rf-disclosure { font-size: var(--text-xs); }
+.rf-lines { white-space: pre-wrap; }
+.rf-modal { max-height: 92dvh; overflow-y: auto; }
+.rf-modal .modal-body { font-size: var(--text-sm); }
+.rf-modal .modal-head .btn { flex: none; }
+.rf-buttons, .rf-match, .rf-stamp, .rf-timeline-head {
+  display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap;
+}
+.rf-buttons { justify-content: flex-end; }
+.wiz-photo-meta .rf-buttons { justify-content: flex-start; margin-top: var(--s-2); }
+.rf-duplicates { flex-direction: column; align-items: stretch; gap: var(--s-2); }
+.rf-match { justify-content: space-between; border-top: 1px solid #b4530933; padding-top: 6px; font-size: var(--text-xs); }
+.rf-map { position: relative; isolation: isolate; overflow: hidden; }
+.rf-map > .field-hint { height: 100%; display: grid; place-items: center; }
+.rf-map-unavailable {
+  position: absolute; bottom: 22px; left: 8px; right: 8px; padding: 3px 6px; pointer-events: none;
+  background: #ffffffea; z-index: 2; font-size: var(--text-xs); color: var(--ink-700); text-align: center;
+}
+.rf-location-map { height: 200px; border-bottom: 1px solid var(--border); }
+.rf-stack, .rf-controls, .rf-form { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.rf-controls { padding: var(--s-4); gap: var(--s-2); }
+.rf-controls .field-hint { color: var(--ink-700); }
+.rf-dossier .panel-head { flex-wrap: wrap; }
+.rf-dossier .dossier-code { max-width: 100%; white-space: normal; word-break: break-all; }
+.rf-dossier .detail-crumb-links { min-width: 0; }
+.rf-dossier .ledger-top { margin-bottom: var(--s-3); }
+.rf-dossier article h1 { margin-bottom: var(--s-3); }
+.rf-summary { color: var(--ink-700); margin-bottom: var(--s-4); }
+.rf-dossier > .banner { margin-bottom: var(--s-4); }
+.rf-timeline-head { margin-bottom: var(--s-1); }
+.rf-timeline-head strong { font-size: var(--text-sm); }
+.rf-private-note { margin-top: var(--s-2); font-size: var(--text-sm); }
+.rf-dossier .rp-archive { padding-top: var(--s-3); border-top: 1px solid var(--border-hairline); }
+.rf-dossier .rp-archive summary { font-size: var(--text-sm); }
+.rf-dossier .rf-lightbox { max-width: 880px; }
+.rf-lightbox figure { margin: 0; }
+.rf-lightbox img { width: 100%; display: block; border-radius: var(--r-sm); }
+.rf-dossier .rf-evidence figure { margin: 0; }
+.rf-evidence .field-hint { margin-top: var(--s-2); }
+.rf-archive-title { margin-top: var(--s-4); }
+.rf-archive-list { display: grid; gap: var(--s-3); min-width: 0; }
+.rf-dossier .rp-proof img { display: block; }
+@media (min-width: 1024px) {
+  .rf-dossier .sticky-col { max-height: calc(100dvh - var(--topbar-h) - 2 * var(--s-5)); overflow: auto; }
+}
+@media (max-width: 480px) {
+  .rf-wizard .wiz-photo-meta { flex-basis: 100%; }
+  .rf-wizard .wiz-footer-left, .rf-wizard .wiz-footer-right { flex: 1 0 auto; max-width: 100%; }
+  .rf-wizard .wiz-footer .btn { width: 100%; }
+  .rf-modal .rf-buttons .btn { flex: 1 0 auto; }
+  .rf-dossier .rf-stamp { gap: var(--s-1); }
+  .rf-dossier .detail-crumb-links .dossier-code { font-size: 11px; }
+}
+

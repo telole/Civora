@@ -1,0 +1,71 @@
+# Base: HTTP only on the local machine. See ops/compose.vps.yaml for public TLS.
+name: civora
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: civora
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --data-checksums"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./ops/init-db.sh:/docker-entrypoint-initdb.d/10-civora.sh:ro
+    secrets: [db_admin_password, db_app_password]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d civora && psql -U postgres -d civora -qAtc \"SELECT 1 FROM pg_roles WHERE rolname='civora_app'\" | grep -qx 1"]
+      interval: 5s
+      retries: 18
+      timeout: 5s
+      start_period: 20s
+    stop_grace_period: 60s
+    shm_size: 128mb
+    logging:
+      options:
+        max-size: 10m
+        max-file: "4"
+
+  app:
+    image: civora:${CIVORA_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777
+    secrets: [database_url]
+    environment:
+      DATABASE_URL_FILE: /run/secrets/database_url
+      CIVORA_ORIGIN: http://127.0.0.1:8080
+      CIVORA_REGISTRATION: ${CIVORA_REGISTRATION:-closed}
+      CIVORA_LISTEN: ":8080"
+      CIVORA_STATIC_DIR: /srv/civora
+    networks: [backend, edge]
+    ports: ["127.0.0.1:8080:8080"]
+    stop_grace_period: 30s
+    logging:
+      options:
+        max-size: 10m
+        max-file: "4"
+
+networks:
+  backend:
+    internal: true
+  edge: {}
+volumes:
+  pgdata: {}
+secrets:
+  db_admin_password:
+    file: ./ops/secrets/db_admin_password
+  db_app_password:
+    file: ./ops/secrets/db_app_password
+  database_url:
+    file: ./ops/secrets/database_url
