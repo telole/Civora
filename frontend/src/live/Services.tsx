@@ -1,3 +1,4 @@
+import { sample } from './examples';
 import { useEffect, useRef, useState, type FormEvent, type CSSProperties } from "react";
 import { api, errorMessage, shortDate, type LiveUser } from "./api";
 import { taskServices } from "./navigation";
@@ -68,7 +69,7 @@ function ServiceType({ service }: { service: Service }) {
 
 function ServiceActions({ service }: { service: Service }) {
   return <div className="svc-btn-pair">
-    <a href={service.officialUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">Web Resmi ↗</a>
+    <a href={service.officialUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">Web Resmi (tab baru)</a>
     <a href={serviceLink(service.slug)} className="btn btn-primary btn-sm">
       {service.requestable ? "Panduan & bantuan" : "Informasi & peta"}
     </a>
@@ -126,10 +127,10 @@ function Directory({ user, query }: { user: Viewer; query: string }) {
           <input type="search" id="svc-search" className="input svc-search-input" aria-label="Cari layanan"
             placeholder="Cari Si D'Nok, Puskesmas, PBB, MPP..." value={q} onChange={e => setQ(e.target.value)} />
           {hasQueue(user) && <QueueLink user={user} />}
-          <a href="https://www.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">Portal Pemkot Semarang ↗</a>
+          <a href="https://www.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">Portal Pemkot Semarang (tab baru)</a>
         </div>
       </div>
-      <div className="svc-intro-art"><img src="assets/img/svc-hero-wide.jpg" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="1280" height="720" fetchPriority="high" /></div>
+      <div className="svc-intro-art"><img src="assets/img/svc-hero-wide.webp" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="1280" height="720" fetchPriority="high" /></div>
     </section>
     <div className="filter-select-row">
       <label className="filter-select-lbl" htmlFor="svc-type-select">Jenis Layanan</label>
@@ -161,7 +162,7 @@ function Directory({ user, query }: { user: Viewer; query: string }) {
 }
 
 function Question({ service }: { service: Service }) {
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(sample("Bagaimana cara mengecek jadwal pelayanan hari Jumat?"));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const submission = useRef({ text: "", requestId: "" });
@@ -267,14 +268,14 @@ function LocationPanel({ service }: { service: Service }) {
         {service.agencyId === "dinkes" && <span className="field-hint">Ini kantor Dinas Kesehatan, bukan tempat berobat. Pilih lokasi puskesmas di portal e-Puskesmas.</span>}
         <div className="svc-office-actions">
           <a href={service.officialUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-block">
-            Buka Web Resmi {new URL(service.officialUrl).hostname} ↗
+            Buka Web Resmi {new URL(service.officialUrl).hostname}
           </a>
           {address && <button type="button" className="btn btn-outline btn-block" id="btn-copy-loket" onClick={copy}>
             {service.slug === "mpp-semarang-mangkang" ? "Salin Alamat Loket" : "Salin Alamat Kantor"}
           </button>}
           {copied && <span role="status" className="field-hint">{copied}</span>}
           {office && <div className="field-hint">{missing && "Peta belum termuat. "}
-            <a className="prose-link" href={office.source} target="_blank" rel="noopener noreferrer">Sumber lokasi: {service.agencyId === "dlh" ? "DLH" : "Direktori Kota Semarang"} ↗</a>
+            <a className="prose-link" href={office.source} target="_blank" rel="noopener noreferrer">Sumber lokasi: {service.agencyId === "dlh" ? "DLH" : "Direktori Kota Semarang"}</a>
           </div>}
         </div>
       </div>
@@ -305,12 +306,12 @@ function Guide({ slug, user }: { slug: string; user: Viewer }) {
               <li>{s.requestable ? "Gunakan portal instansi untuk mengirim dokumen, bukan tiket bantuan CIVORA." : "Pastikan apakah perlu membuat janji atau mengambil nomor antrean terlebih dahulu."}</li>
             </ul>
             <div className="svc-guide-links">
-              {s.guideUrl && <a className="prose-link" href={s.guideUrl} target="_blank" rel="noopener noreferrer">Panduan instansi ↗</a>}
+              {s.guideUrl && <a className="prose-link" href={s.guideUrl} target="_blank" rel="noopener noreferrer">Panduan instansi</a>}
               {hasQueue(user) && <QueueLink user={user} />}
             </div>
             <div className="svc-official-box">
               <div><strong>Portal Resmi {s.agency}</strong>{" "}<span className="tag-subtle">{s.officialUrl}</span></div>
-              <a href={s.officialUrl} className="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Buka Web Resmi ↗</a>
+              <a href={s.officialUrl} className="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Buka Web Resmi (tab baru)</a>
             </div>
           </div>
         </article>
@@ -373,7 +374,7 @@ function Case({ id, user }: { id: string; user: LiveUser }) {
   const path = "service-tickets/"+encodeURIComponent(id);
   const view = useGet<{ticket:Ticket}>(path);
   const [busy,setBusy] = useState(false);
-  const [note,setNote] = useState("");
+  const [note,setNote] = useState(sample("Jadwal terbaru tersedia di loket informasi."));
   const [error,setError] = useState("");
   const ticket = view.data?.ticket;
   const next = ticket?.status === "Diterima" ? "Diproses" : ticket?.status === "Diproses" ? "Selesai" : null;
@@ -410,7 +411,7 @@ function Case({ id, user }: { id: string; user: LiveUser }) {
               <div className="field">
                 <label htmlFor="svc-response" className="field-label">Catatan untuk pemohon (opsional)</label>
                 <textarea id="svc-response" className="textarea" maxLength={500} rows={3} value={note} disabled={busy}
-                  placeholder="Tambahkan panduan atau hasil penanganan" aria-describedby="svc-response-hint" onChange={e => setNote(e.target.value)} />
+                  placeholder="Contoh: Jadwal terbaru tersedia di loket informasi." aria-describedby="svc-response-hint" onChange={e => setNote(e.target.value)} />
                 <span id="svc-response-hint" className="field-hint">Catatan ini terlihat oleh pemohon. {privacy}</span>
               </div>
               {error && <p role="alert">{error}</p>}

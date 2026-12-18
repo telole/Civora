@@ -9427,6 +9427,11 @@ body.is-landing .app-main {
   padding: 5px 5px 5px 18px;
   max-width: 460px;
   box-shadow: 0 12px 28px rgba(4, 14, 28, 0.35);
+  transition: box-shadow 160ms ease;
+}
+.drb-search-bar:has(.drb-search-inp:focus-visible) {
+  outline: 2.5px solid #F2994A;
+  outline-offset: 3px;
 }
 .drb-search-inp {
   flex: 1;
@@ -9437,6 +9442,15 @@ body.is-landing .app-main {
   font-size: 14px;
   padding: 8px 6px;
   outline: none;
+}
+.drb-search-inp:focus,
+.drb-search-inp:focus-visible,
+.airy-search-input:focus,
+.airy-search-input:focus-visible,
+.topbar-search input:focus,
+.topbar-search input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 .drb-search-inp::placeholder {
   color: #6B7280;

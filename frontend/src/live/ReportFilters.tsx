@@ -50,7 +50,7 @@ export function ReportFilters({ prefix, filters, change, reset, count, total }: 
   return <div className={map ? 'filter-strip' : 'panel panel-pad dir-filter-panel'} role="search" aria-label="Filter laporan">
     <label htmlFor={prefix + '-search'} className="sr-only">Cari laporan</label>
     <input type="search" className="input" id={prefix + '-search'}
-      placeholder={map ? 'Cari jalan, kelurahan, kode CVR...' : 'Cari jalan, kelurahan, CVR...'}
+      placeholder={map ? 'Cari Pandanaran atau CVR-001...' : 'Cari Pandanaran atau CVR-001...'}
       value={filters.q} onChange={e => change('q', e.currentTarget.value)} />
     <select className="select" id={prefix + '-district'} aria-label="Filter kecamatan"
       value={filters.district} onChange={e => change('district', e.currentTarget.value)}>

@@ -163,8 +163,58 @@
   }
 
   /* ---------- State & Draft Persistence (schemaVersion 9) ---------- */
+  function addDemoExamples(model) {
+    if (model.examplesVersion >= 1) return model;
+    // Allocate after existing records, including reports and topics created by the visitor.
+    const examples = [
+      ["CVR-005", "fasilitas", "Bangku taman mulai goyah", "Dua baut bangku dekat balai warga longgar. Sandarannya bergeser saat digunakan.", "Penataan tempat duduk di taman", "Mari catat bangku yang perlu diperbaiki dan pilih lokasi teduh untuk lansia.", "Saya bisa membantu mendata bangku di sisi timur.", "Pendataan fasilitas taman"],
+      ["CVR-006", "drainase", "Genangan di jalur pejalan kaki", "Daun menutup kisi saluran dekat persimpangan. Air menggenangi trotoar setelah hujan.", "Jadwal pemeriksaan saluran Banjarsari", "Bagaimana jika setiap RT memeriksa satu ruas saluran sebelum musim hujan?", "Kami siap membawa penggaruk dan kantong daun.", "Banjarsari bebas genangan"],
+      ["CVR-002", "lingkungan", "Sampah kemasan di sekitar halte", "Tempat sampah di sisi halte sudah penuh dan kemasan minuman berserakan.", "Pemilahan sampah di halte Pandanaran", "Kami mengusulkan dua wadah terpisah untuk kemasan dan sampah organik.", "Sebaiknya wadah diberi label yang mudah dibaca dari jauh.", "Jumat bersih di halte Pandanaran"]
+    ];
+    examples.forEach(([source, category, title, description, topic, body, text, campaign], i) => {
+      const {district, kelurahan, address, lat, lng} = DATA.REPORTS.find(r => r.id === source);
+      const id = "CVR-" + String(model.reports.length + 1).padStart(3, "0");
+      const day = "2026-12-" + (10 + i);
+      const at = day + " 08:00";
+      const photo = ["prop-community.webp", "prop-green.webp", "svc-waste.webp"][i];
+      model.reports.push({
+        id, category, title, description, district, kelurahan, address, lat, lng,
+        urgency: "normal", status: "diterima", createdAt: at, updatedAt: at,
+        reporterId: "warga-" + (i + 2), reporterPublicLabel: "Warga Demo",
+        assignedTo: i === 1 ? "[NAMA DINAS B]" : "[NAMA DINAS A]",
+        followers: 8 + i, beforePhoto: "assets/img/" + photo, afterPhoto: null,
+        transferCount: 0, reopenCount: 0, appealStatus: "none", appealUsed: false,
+        verifierId: null, verifiedBy: null, closerId: null, isOverdue: false, escalatedToAdmin: false,
+        timeline: [{at, status: "diterima", actor: "Sistem CIVORA", note: "Laporan simulasi menunggu verifikasi lapangan."}]
+      });
+      const topicId = "MSW-" + String(model.discussions.length + 1).padStart(2, "0");
+      model.discussions.push({
+        id: topicId, title: topic, body, district, linkedReportId: id, authorLabel: "Warga Demo · " + kelurahan,
+        createdAt: day + " 09:00", supportCount: 14 + i, flagged: false, hiddenByModerator: false,
+        comments: [text, "Saya akan merangkum usulan ini untuk rapat warga " + kelurahan + "."].map((message, j) => ({
+          id: topicId + "-demo-" + j, authorLabel: j ? "Forum Warga " + kelurahan : "Relawan " + kelurahan,
+          roleBadge: j ? "Warga" : "Komunitas Lapangan", at: day + " 1" + j + ":00", text: message
+        }))
+      });
+      model.campaigns.push({
+        id: "CMP-" + String(model.campaigns.length + 1).padStart(2, "0"), title: campaign, district,
+        organizer: "Forum Warga " + kelurahan, status: "Terbuka Relawan", targetLabel: "10 titik",
+        progress: 20 + 10 * i, volunteers: 6 + i, quota: 20, linkedReportId: id, photo: "assets/img/" + photo, summary: body
+      });
+      const service = DATA.SERVICES.find(s => s.slug === ["epuskesmas-pustaka", "bapenda-lakone-pbb", "dpmptsp-perizinan"][i]);
+      model.serviceTickets.push({
+        id: "DEMO-LYN-SAMPLE-" + (i + 1), serviceSlug: service.slug, serviceTitle: service.title,
+        agency: service.agency, agencyId: service.agencyId, applicantId: "warga-1", district, kelurahan,
+        status: ["Diterima", "Diproses", "Selesai"][i], createdAt: day + " 13:00",
+        note: ["Mohon informasi jadwal pendaftaran hari Jumat.", "Bagaimana cara melihat tagihan PBB tahun berjalan?", "Mohon panduan pendaftaran izin usaha mikro."][i]
+      });
+    });
+    model.examplesVersion = 1;
+    return model;
+  }
+
   function createInitialState() {
-    return {
+    return addDemoExamples({
       schemaVersion: SCHEMA_VERSION,
       session: { userId: null, role: "guest" },
       currentRole: "guest", // kept synced with session.role for legacy readers
@@ -188,7 +238,7 @@
       joinedCommunityIds: ["COM-01"],
       joinedCampaignIds: [],
       notifications: seedNotifications()
-    };
+    });
   }
 
   // Version 9 used one shared list for every visitor. Only its seeded demo citizen
@@ -267,7 +317,7 @@
       // Older v9 data sometimes left a previous closure in the live photo slot.
       // Archive only evidence actually present; lost legacy dispute photos cannot be reconstructed.
       for (const r of parsed.reports) {
-        if (!DATA.REPORTS.some(seed => seed.id === r.id) && r.beforePhoto === "assets/img/prop-mobility.jpg") r.beforePhoto = null;
+        if (!DATA.REPORTS.some(seed => seed.id === r.id) && r.beforePhoto === "assets/img/prop-mobility.webp") r.beforePhoto = null;
         if (r.reopenCount > 0 && r.status !== "tuntas" && r.afterPhoto && !r.evidenceHistory?.length) {
           const last = [...(r.timeline || [])].reverse();
           const closure = last.find(ev => ev.status === "tuntas");
@@ -292,7 +342,7 @@
       if (!Array.isArray(parsed.notifications)) parsed.notifications = seedNotifications();
       const oldEscalationNotice = parsed.notifications.find(n => n.id === "n-a1" && n.text?.startsWith("Eskalasi [BATAS WAKTU]:"));
       if (oldEscalationNotice) oldEscalationNotice.text = "Eskalasi: CVR-002 dan CVR-004 memerlukan tinjauan Admin.";
-      return parsed;
+      return addDemoExamples(parsed);
     } catch (_) {
       bootSchemaResetToast = true;
       return createInitialState();

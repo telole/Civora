@@ -76,7 +76,7 @@ function createTopic() {
           </div>
           <div class="field">
             <label class="field-label" for="top-body">Pokok Bahasan (Wajib, min. 15 karakter)</label>
-            <textarea class="textarea" id="top-body" required maxlength="500" placeholder="Uraikan masalah bersama dan usulan tindakan warga. Jangan cantumkan NIK atau nomor HP pribadi."></textarea>
+            <textarea class="textarea" id="top-body" required maxlength="500" placeholder="Contoh: Saluran di RW 02 tersumbat. Mari bersihkan bersama hari Minggu. Jangan cantumkan NIK atau nomor HP pribadi."></textarea>
             <span class="field-error" id="top-err" role="alert" hidden></span>
           </div>
           <div style="display:flex; gap:8px; justify-content:flex-end;">

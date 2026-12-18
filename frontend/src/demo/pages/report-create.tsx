@@ -1,9 +1,12 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import type { LatLng, LatLngTuple, Map as LeafletMap, Marker } from "leaflet";
 import { browserStorage } from "../browser-storage";
+import { addressOf, lookup, type Place } from "../../shared/geocode";
 import { parseMarkup, renderMarkup } from "../renderMarkup";
 
 interface Draft {
+  rt: string;
+  rw: string;
   lat: number;
   lng: number;
   district: string;
@@ -32,21 +35,22 @@ const STEPS = [
 function readDraft(): Draft {
   let rawSaved: Partial<Draft> | null = null;
   try { rawSaved = JSON.parse(browserStorage.getItem(DRAFT_KEY) || "null"); } catch (_) {}
-  const defaultDistrict = (rawSaved && DATA.SEMARANG_WILAYAH[rawSaved.district]) ? rawSaved.district : "Kec. Semarang Tengah";
-  const defaultKels = getKelurahanList(defaultDistrict);
-  const defaultKelurahan = (rawSaved && defaultKels.includes(rawSaved.kelurahan)) ? rawSaved.kelurahan : (defaultKels[0] || "");
+  const defaultDistrict = !rawSaved ? "Kec. Semarang Tengah" : DATA.SEMARANG_WILAYAH[rawSaved.district] ? rawSaved.district : "";
+  const defaultKels = defaultDistrict ? getKelurahanList(defaultDistrict) : [];
+  const defaultKelurahan = !rawSaved ? "Pekunden" : defaultKels.includes(rawSaved.kelurahan) ? rawSaved.kelurahan : "";
 
   return {
-    lat: (rawSaved && Number.isFinite(rawSaved.lat)) ? rawSaved.lat : -6.9904,
-    lng: (rawSaved && Number.isFinite(rawSaved.lng)) ? rawSaved.lng : 110.4229,
+    lat: (rawSaved && Number.isFinite(rawSaved.lat)) ? rawSaved.lat : -6.9862,
+    lng: (rawSaved && Number.isFinite(rawSaved.lng)) ? rawSaved.lng : 110.4158,
     district: defaultDistrict,
+    rt: rawSaved?.rt ?? "", rw: rawSaved?.rw ?? "",
     kelurahan: defaultKelurahan,
-    address: (rawSaved && rawSaved.address) ? rawSaved.address : "",
+    address: rawSaved?.address ?? "Depan halte di Jalan Pandanaran",
     category: (rawSaved && rawSaved.category) ? rawSaved.category : "jalan",
     urgency: (rawSaved && rawSaved.urgency) ? rawSaved.urgency : "normal",
-    title: (rawSaved && rawSaved.title) ? rawSaved.title : "",
-    description: (rawSaved && rawSaved.description) ? rawSaved.description : "",
-    photoDataUrl: (rawSaved && rawSaved.photoDataUrl) ? rawSaved.photoDataUrl : ""
+    title: rawSaved?.title ?? "Aspal berlubang di depan halte Pandanaran",
+    description: rawSaved?.description ?? "Lubang selebar 40 cm di dekat halte tergenang saat hujan. Pengendara sepeda harus berbelok untuk menghindarinya.",
+    photoDataUrl: rawSaved ? rawSaved.photoDataUrl ?? "" : "assets/img/prop-mobility.webp"
   };
 }
 
@@ -79,13 +83,15 @@ function submitDraft(draftState: Draft) {
     const computedTitle = draftState.title.trim() || `${catObj.label} di ${draftState.address.trim().slice(0, 48)}`;
     const addrClean = draftState.address.trim();
     const addrParts = [addrClean];
+    if (draftState.rt) addrParts.push("RT " + draftState.rt);
+    if (draftState.rw) addrParts.push("RW " + draftState.rw);
     if (draftState.kelurahan && !addrClean.toLowerCase().includes(draftState.kelurahan.toLowerCase())) {
       addrParts.push(`Kel. ${draftState.kelurahan}`);
     }
     if (draftState.district && !addrClean.toLowerCase().includes(draftState.district.toLowerCase())) {
       addrParts.push(draftState.district);
     }
-    const fullAddress = addrParts.join(", ");
+    const fullAddress = [...addrParts, "Kota Semarang"].join(", ");
 
     openConfirmModal({
       title: "Konfirmasi Kirim Laporan Demo",
@@ -237,7 +243,57 @@ function ProblemStep({ draft, update }: StepProps) {
 
 function LocationStep({ draft, update }: StepProps) {
   const picker = useRef<{ map: LeafletMap; marker: Marker } | null>(null);
-  const kels = getKelurahanList(draft.district);
+  const kels = draft.district ? getKelurahanList(draft.district) : [];
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<Place[]>([]);
+  const [message, setMessage] = useState("");
+  const request = useRef<AbortController | null>(null);
+  const lastPoint = useRef<[number, number]>([draft.lat, draft.lng]);
+  function cancel() {
+    request.current?.abort();
+    setResults([]);
+    setMessage("");
+  }
+  function applyPlace(place: Place, point: [number, number] = [+place.lat, +place.lon]) {
+    cancel();
+    centerMap(point, 17);
+    lastPoint.current = point;
+    const details = addressOf(place, DATA.SEMARANG_WILAYAH);
+    update({...details, lat: point[0], lng: point[1]});
+    setMessage("Perkiraan alamat terdekat. Periksa wilayah dan lengkapi bagian yang kosong.");
+  }
+  async function find(target: string | [number, number]) {
+    cancel();
+    const controller = request.current = new AbortController();
+    const point = typeof target !== "string";
+    if (point) {
+      if (target[0] < -7.12 || target[0] > -6.93 || target[1] < 110.26 || target[1] > 110.52) {
+        centerMap(lastPoint.current, 15);
+        setMessage("Titik di luar cakupan Kota Semarang. Pin dikembalikan.");
+        return;
+      }
+      lastPoint.current = target;
+      centerMap(target, Math.max(16, picker.current?.map.getZoom() || 16));
+      update({lat: target[0], lng: target[1], district: "", kelurahan: "", address: "", rt: "", rw: ""});
+    }
+    setMessage("Mencari alamat…");
+    try {
+      const matches = await lookup(target, controller.signal);
+      if (controller.signal.aborted) return;
+      if (!matches.length) setMessage("Alamat di Kota Semarang tidak ditemukan. Periksa pin atau isi secara manual.");
+      else if (point) applyPlace(matches[0], target);
+      else { setResults(matches); setMessage("Pilih lokasi yang sesuai."); }
+    } catch {
+      if (!controller.signal.aborted) setMessage("Pencarian tidak tersedia. Periksa jaringan atau isi alamat manual.");
+    }
+  }
+  function search() {
+    const text = query.trim();
+    const pair = text.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+    if (!pair) { if (text) void find(text); return; }
+    const lat = +pair[1], lng = +pair[2];
+    void find([lat, lng]);
+  }
 
   useLayoutEffect(() => {
     const map = createLeafletMap("picker-map", [draft.lat, draft.lng], 14, "standard");
@@ -256,11 +312,11 @@ function LocationStep({ draft, update }: StepProps) {
     }).addTo(map);
     picker.current = { map, marker };
     map.once("unload", () => { picker.current = null; });
-    const move = ({ lat, lng }: LatLng) => update({ lat, lng });
+    const move = ({ lat, lng }: LatLng) => void find([lat, lng]);
     marker.on("dragend", () => move(marker.getLatLng()));
     map.on("click", e => { marker.setLatLng(e.latlng); move(e.latlng); });
     return () => {
-      // Navigation also cleans up all maps when leaving the wizard entirely.
+      request.current?.abort();
       if (picker.current?.map === map) map.remove();
       picker.current = null;
     };
@@ -272,44 +328,50 @@ function LocationStep({ draft, update }: StepProps) {
   }
 
   function selectDistrict(district: string) {
-    const kelurahan = getKelurahanList(district)[0] || "";
-    const center = DATA.DISTRICT_CENTERS?.[district];
-    if (center) {
-      centerMap([center[0], center[1]], 14);
-      update({ district, kelurahan, lat: center[0], lng: center[1] });
-    } else {
-      update({ district, kelurahan });
-    }
+    cancel();
+    update({district, kelurahan: ""});
   }
 
   function locate() {
-    const applyLoc = (lat: number, lng: number, message: string) => {
-      centerMap([lat, lng], 16);
-      update({ lat, lng });
-      showToast(message);
-    };
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        pos => applyLoc(pos.coords.latitude, pos.coords.longitude, "Titik peta dipusatkan ke lokasi perangkat Anda."),
-        () => applyLoc(-6.9904, 110.4229, "Akses GPS belum diizinkan; dipusatkan ke Simpang Lima.")
-      );
-    } else {
-      applyLoc(-6.9904, 110.4229, "Dipusatkan ke titik referensi Simpang Lima.");
-    }
+    cancel();
+    if (!navigator.geolocation) return setMessage("GPS tidak tersedia. Pin tidak berubah.");
+    const gps = request.current = new AbortController();
+    setMessage("Menunggu lokasi perangkat…");
+    navigator.geolocation.getCurrentPosition(pos => {
+      if (gps.signal.aborted) return;
+      const {latitude, longitude} = pos.coords;
+      void find([latitude, longitude]);
+    }, () => { if (!gps.signal.aborted) setMessage("GPS tidak tersedia atau izin ditolak. Pin tidak berubah."); },
+    {enableHighAccuracy: true, timeout: 10000});
   }
 
   return (
     <div className="wiz-section">
+      <div className="field">
+        <label className="field-label" htmlFor="destination">Cari tujuan di Kota Semarang</label>
+        <div style={{display:"flex", gap:8}}>
+          <input className="input" style={{minWidth:0}} id="destination" placeholder="Simpang Lima atau -6.9904, 110.4229" value={query}
+            onChange={e => {cancel(); setQuery(e.target.value);}}
+            onKeyDown={e => {if (e.key === "Enter") {e.preventDefault(); search();}}}/>
+          <button type="button" className="btn btn-primary" disabled={!query.trim()} onClick={search}>Cari</button>
+        </div>
+        <span className="field-hint">Pencarian dan koordinat pilihan dikirim ke Nominatim. Gunakan lokasi publik. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span>
+        <span role="status" className="field-hint">{message}</span>
+        {results.map(p => <button type="button" key={p.display_name + p.lat + p.lon} className="btn btn-outline btn-sm"
+          style={{whiteSpace:"normal", textAlign:"left", height:"auto", padding:10}} onClick={() => applyPlace(p)}>{p.display_name}</button>)}
+      </div>
       <div className="wilayah-pair-grid">
         <div className="field">
           <label className="field-label" htmlFor="rep-district">Kecamatan (16 Kecamatan Semarang) *</label>
           <select className="select" id="rep-district" required value={draft.district} onChange={e => selectDistrict(e.currentTarget.value)}>
+            <option value="" disabled>Pilih kecamatan</option>
             {DATA.DISTRICTS.map(d => <option key={d} value={d}>{d}</option>)}
           </select>
         </div>
         <div className="field">
           <label className="field-label" htmlFor="rep-kelurahan">Kelurahan *</label>
-          <select className="select" id="rep-kelurahan" required value={draft.kelurahan} onChange={e => update({ kelurahan: e.currentTarget.value })}>
+          <select className="select" id="rep-kelurahan" required value={draft.kelurahan} onChange={e => {cancel(); update({ kelurahan: e.currentTarget.value });}}>
+            <option value="" disabled>Pilih kelurahan</option>
             {kels.map(k => <option key={k} value={k}>Kel. {k}</option>)}
           </select>
         </div>
@@ -318,9 +380,16 @@ function LocationStep({ draft, update }: StepProps) {
         <label className="field-label" htmlFor="rep-address">Nama Jalan / Patokan Lokasi *</label>
         <input className="input" id="rep-address" required value={draft.address} placeholder="Contoh: Depan Halte Trans Semarang Jl. Pandanaran KM 2" onChange={e => {
           setFieldError(e.currentTarget, document.getElementById("err-address"), "");
-          update({ address: e.currentTarget.value });
+          cancel(); update({ address: e.currentTarget.value });
         }} />
         <span className="field-error" id="err-address" hidden />
+      </div>
+      <div className="wilayah-pair-grid">
+        {(["rt","rw"] as const).map(field => <label className="field" key={field}>
+          <span className="field-label">{field.toUpperCase()} (opsional)</span>
+          <input className="input" id={"rep-"+field} inputMode="numeric" maxLength={3} placeholder="Belum tersedia"
+            value={draft[field]} onChange={e => {cancel(); update({[field]:e.target.value.replace(/\D/g,"")});}}/>
+        </label>)}
       </div>
       <div className="field">
         <div className="wiz-map-head">
@@ -328,7 +397,8 @@ function LocationStep({ draft, update }: StepProps) {
           <button type="button" className="btn btn-outline btn-sm" id="btn-browser-gps" onClick={locate}>Gunakan Lokasi GPS Saya</button>
         </div>
         <div className="wiz-map-frame"><div id="picker-map" /></div>
-        <span className="field-hint">Ketuk peta atau geser pin untuk menandai lokasi tepat masalah. Memilih kecamatan otomatis memindahkan peta ke wilayah tersebut.</span>
+        <strong className="tabular" id="pin-coordinates">{draft.lat.toFixed(6)}, {draft.lng.toFixed(6)}</strong>
+        <span className="field-hint">Ketuk peta atau geser pin untuk memperbarui alamat. Koreksi manual tidak menggeser pin.</span>
       </div>
       <NearbyDuplicates draft={draft} />
     </div>
@@ -374,7 +444,7 @@ function EvidenceStep({ draft, update }: StepProps) {
               <p>Format JPG/PNG. EXIF kamera &amp; GPS otomatis dihapus demi privasi.</p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginTop: 4 }}>
                 <label htmlFor="rep-photo" className="btn btn-primary btn-sm" style={{ cursor: "pointer" }}>Pilih Foto dari Perangkat</label>
-                <button type="button" className="btn btn-outline btn-sm" id="btn-sample-photo" onClick={() => update({ photoDataUrl: "assets/img/report-pju.jpg" })}>Pakai Foto Contoh</button>
+                <button type="button" className="btn btn-outline btn-sm" id="btn-sample-photo" onClick={() => update({ photoDataUrl: "assets/img/report-pju.webp" })}>Pakai Foto Contoh</button>
               </div>
             </div>
           )}
@@ -386,7 +456,7 @@ function EvidenceStep({ draft, update }: StepProps) {
           <label className="field-label" htmlFor="rep-desc" style={{ margin: 0 }}>Uraian Kondisi Lapangan *</label>
           <span className="field-hint tabular" id="desc-count">{draft.description.length}/280</span>
         </div>
-        <textarea className="textarea" id="rep-desc" rows={4} maxLength={280} required placeholder="Jelaskan kondisi, perkiraan ukuran kerusakan, dan dampaknya agar petugas membawa peralatan yang tepat." value={draft.description}
+        <textarea className="textarea" id="rep-desc" rows={4} maxLength={280} required placeholder="Contoh: Lubang selebar 40 cm di depan halte membuat pesepeda harus menghindar." value={draft.description}
           onChange={e => {
             setFieldError(e.currentTarget, document.getElementById("err-desc"), "");
             update({ description: e.currentTarget.value });
@@ -427,6 +497,8 @@ function ReviewStep({ draft, jump }: { draft: Draft; jump: (n: number) => void }
         <dl className="wiz-review-dl">
           <div><dt>Wilayah</dt><dd>Kel. {draft.kelurahan}, {draft.district}</dd></div>
           <div><dt>Patokan / Alamat</dt><dd>{draft.address}</dd></div>
+          <div><dt>RT / RW</dt><dd>{draft.rt || "—"} / {draft.rw || "—"} · Kota Semarang</dd></div>
+          <div><dt>Koordinat</dt><dd>{draft.lat.toFixed(6)}, {draft.lng.toFixed(6)}</dd></div>
         </dl>
       </div>
       <div className="wiz-review-group">
@@ -478,6 +550,11 @@ function ReportWizard() {
   }
 
   function next() {
+    if (step === 2 && (!draft.district || !draft.kelurahan)) {
+      showToast("Pilih kecamatan dan kelurahan sesuai titik laporan.");
+      document.getElementById(draft.district ? "rep-kelurahan" : "rep-district")?.focus();
+      return;
+    }
     if (step === 2 && draft.address.trim().length < 5) {
       invalid("address", "Tuliskan nama jalan atau patokan lokasi minimal 5 karakter.");
       return;
@@ -531,6 +608,7 @@ function ReportWizard() {
         </div>
       )}
       <form key={step} id="create-report-form" className="wiz-card" noValidate onSubmit={submit}>
+        <p className="field-hint">Mode demo · Isian dan foto contoh bisa diganti. Gunakan data fiktif.</p>
         {step === 1 && <ProblemStep draft={draft} update={update} />}
         {step === 2 && <LocationStep draft={draft} update={update} />}
         {step === 3 && <EvidenceStep draft={draft} update={update} />}
@@ -538,7 +616,7 @@ function ReportWizard() {
         <div className="wiz-footer">
           <div className="wiz-footer-left">
             {step > 1
-              ? <button type="button" className="btn btn-outline" id="wiz-prev" onClick={() => jump(step - 1)}>&larr; Sebelumnya</button>
+              ? <button type="button" className="btn btn-outline" id="wiz-prev" onClick={() => jump(step - 1)}>Sebelumnya</button>
               : <button type="button" className="btn btn-ghost" id="btn-save-draft" onClick={() => {
                   update({});
                   showToast("Draf laporan tersimpan di perangkat Anda.");
@@ -546,7 +624,7 @@ function ReportWizard() {
           </div>
           <div className="wiz-footer-right">
             {step < 4
-              ? <button type="button" className="btn btn-primary" id="wiz-next" onClick={next}>Lanjut ke {STEPS[step].label} &rarr;</button>
+              ? <button type="button" className="btn btn-primary" id="wiz-next" onClick={next}>Lanjut ke {STEPS[step].label}</button>
               : <button type="submit" className="btn btn-action">Kirim Laporan Demo</button>}
           </div>
         </div>

@@ -1,12 +1,12 @@
 "use strict";
 /* ==========================================================================
    CIVORA — Intro Curtain with Single-Asset 3D C-Pin FLIP Handoff
-   Uses the EXACT SAME civora-cpin-3d.jpg in both the flyer and the hero,
+   Uses the EXACT SAME civora-cpin-3d.webp in both the flyer and the hero,
    swapping on the exact landing frame so there is ZERO doubling/ghosting,
    ZERO spin, and ZERO wobble.
    ========================================================================== */
 
-  const CPIN_HERO_SRC = "assets/img/civora-cpin-3d.jpg";
+  const CPIN_HERO_SRC = "assets/img/civora-cpin-3d.webp";
 
   (function preloadHeroCpin() {
     const im = new Image();

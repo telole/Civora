@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { examplePhoto, localExamples, sample } from './examples';
+import { useEffect, useRef, useState } from 'react';
 import { api, ApiError, errorMessage, type LiveUser } from './api';
 import { roleLabel } from './navigation';
 import { agency, type Report, type Results } from './ReportVisuals';
@@ -60,9 +61,21 @@ function MergeTarget({report, user}: {report: Report; user: LiveUser}) {
 }
 
 function EvidenceInput({closing}: {closing: boolean}) {
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!localExamples) return;
+    const c = new AbortController();
+    examplePhoto(c.signal).then(file => {
+      if (!file || c.signal.aborted || !input.current || input.current.files.length) return;
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      input.current.files = transfer.files;
+    }).catch(() => { /* A manual upload remains available. */ });
+    return () => c.abort();
+  }, []);
   return <label className="field">
     <span className="field-label">{closing ? 'Foto Bukti Tuntas' : 'Foto Kondisi Terkini'}</span>
-    <input name="photo" type="file" accept="image/jpeg,image/png" required className="input"/>
+    <input ref={input} name="photo" type="file" accept="image/jpeg,image/png" required className="input"/>
     <span className="field-hint">JPEG/PNG hingga 5 MiB dan 13 megapiksel. {closing
       ? 'Foto akan tampil kepada publik, juga dalam arsip. Hindari wajah, pelat, nomor rumah, dan dokumen.'
       : 'Foto ini tidak tampil di halaman publik.'}</span>
@@ -190,7 +203,7 @@ export function ReportActions({data, user, initialAction, change, reload}: Actio
         {action === 'merge' && <MergeTarget report={r} user={user}/>}
         {(action === 'close' || action === 'dispute') && <EvidenceInput closing={action === 'close'}/>}
         <label className="field"><span className="field-label">Alasan atau catatan</span>
-          <textarea name="reason" className="textarea" minLength={5} maxLength={1000} required/>
+          <textarea name="reason" defaultValue={sample("Foto terbaru menunjukkan saluran masih tersumbat.")} placeholder="Contoh: Foto terbaru menunjukkan saluran masih tersumbat." className="textarea" minLength={5} maxLength={1000} required/>
           <span className="field-hint">{showCitizen ? 'Pelapor dapat membaca keputusan ini.' : 'Catatan tidak ditampilkan ke publik.'} Minimal 5 karakter.</span>
         </label>
         {feedback}

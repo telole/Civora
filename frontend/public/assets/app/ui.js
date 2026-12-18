@@ -209,7 +209,7 @@
       confirmClass = "btn-primary",
       requireReason = false,
       reasonLabel = "Catatan / Alasan (Wajib)",
-      reasonPlaceholder = "Tuliskan alasan singkat agar tercatat di jejak audit...",
+      reasonPlaceholder = "Contoh: Data sudah diperiksa ulang oleh petugas.",
       onConfirm
     } = opts || {};
 
@@ -456,7 +456,7 @@
                 <label class="field-label" for="flag-detail">Penjelasan Tambahan</label>
                 <span class="tag-subtle tabular" id="flag-detail-count">0/300</span>
               </div>
-              <textarea class="textarea" id="flag-detail" maxlength="300" style="min-height:80px;" placeholder="Jelaskan bagian mana yang bermasalah (wajib min. 12 karakter jika memilih 'Lainnya')."></textarea>
+              <textarea class="textarea" id="flag-detail" maxlength="300" style="min-height:80px;" placeholder="Contoh: Komentar mencantumkan nomor pribadi warga. (wajib min. 12 karakter jika memilih 'Lainnya')."></textarea>
             </div>
 
             <div class="msw-honeypot" aria-hidden="true">
@@ -536,6 +536,18 @@
     modalTitleEl.textContent = title;
     modalSubtitleEl.textContent = subtitle || "";
     modalBodyEl.innerHTML = htmlContent;
+    // Only initialize a newly mounted demo dialog. A cleared field stays empty.
+    const examples = {
+      "top-title": "Usulan jadwal kerja bakti saluran RW 02",
+      "top-body": "Daun kering menutup saluran dekat taman. Bagaimana kalau kita membersihkannya bersama pada Minggu pagi?",
+      "pw-old": "civora2026", "pw-new": "ContohDemo2027", "sec-otp": "123456",
+      "flag-detail": "Komentar memuat nomor pribadi warga."
+    };
+    for (const field of modalBodyEl.querySelectorAll("textarea, input[id]")) {
+      if (!field.value && Object.hasOwn(examples, field.id)) field.value = examples[field.id];
+      if (!field.value && field.tagName === "TEXTAREA" && field.placeholder.startsWith("Contoh: "))
+        field.value = field.placeholder.slice(8);
+    }
     if (!modalEl.open) modalEl.showModal();
     if (typeof onBind === "function") onBind(modalBodyEl);
   }

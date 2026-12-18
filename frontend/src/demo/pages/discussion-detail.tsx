@@ -336,7 +336,8 @@ interface ComposerProps {
 }
 
 function Composer({ topic: d, replyTo, onCancel, textRef }: ComposerProps) {
-  const [length, setLength] = useState(0);
+  const example = "Saya usul kita mencatat masukan warga dan membahasnya bersama pada pertemuan hari Minggu.";
+  const [length, setLength] = useState(example.length);
   const errorRef = useRef<HTMLSpanElement>(null);
   const honeypot = useRef<HTMLInputElement>(null);
   function setCommentError(message: string) {
@@ -480,7 +481,8 @@ function Composer({ topic: d, replyTo, onCancel, textRef }: ComposerProps) {
               </span>
             </div>
             <textarea ref={textRef} className="textarea msw-textarea" id="comment-text" rows={4} maxLength={MSW_MAX_LEN}
-              placeholder="Tulis fakta lapangan, lokasi, atau usulan solusi (10–500 karakter)."
+              defaultValue={example}
+              placeholder="Contoh: Genangan muncul setiap hujan. Saya usul membersihkan saluran di depan taman."
               onInput={(event) => {
                 setLength(event.currentTarget.value.length);
                 if (!errorRef.current?.hidden) setCommentError("");
@@ -526,7 +528,7 @@ function DiscussionDetail({ topic }: { topic: Discussion }) {
     <div className="container">
       <nav aria-label="Breadcrumb" className="detail-breadcrumb">
         <div className="detail-crumb-links">
-          <a href="#musyawarah" className="btn btn-secondary btn-sm">&larr; Semua Topik</a>
+          <a href="#musyawarah" className="btn btn-secondary btn-sm">Semua Topik</a>
           <span className="dossier-code">{topic.id}</span>
           <span className="badge badge-diverifikasi">{topic.district}</span>
           {topic.linkedReportId && <a href={`#laporan/${topic.linkedReportId}`} className="dossier-code">Terkait {topic.linkedReportId}</a>}

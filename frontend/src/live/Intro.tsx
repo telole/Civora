@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-const INTRO_MARK = 'assets/img/civora-cpin-3d.jpg';
+const INTRO_MARK = 'assets/img/civora-cpin-3d.webp';
 const SEEN = 'civora_live_intro_seen';
 
 // The original curtain and C-pin hand-off, limited to the presentation
@@ -92,7 +92,6 @@ export function Intro({ active }: { active: boolean }) {
   }, [active, finish]);
 
   return <div id="intro" className={'intro-overlay' + (open ? ' is-open is-handoff' : '')} aria-label="Animasi pembuka CIVORA" hidden={!show}>
-    <button type="button" className="skip-link intro-skip-btn" onClick={finish}>Lewati animasi pembuka</button>
     <div className="curtain l" aria-hidden="true" />
     <div className="curtain r" aria-hidden="true" />
     <div className="intro-stage">

@@ -126,7 +126,7 @@ function Comparison({before, after}: {before: Photo; after: Photo}) {
         <img src={before.url} alt={before.label} width="760" height="475"/>
       </div>
       <div className="compare-divider" id="compare-divider" style={{left: split + '%'}}>
-        <div className="compare-knob" aria-hidden="true">↔</div>
+        <div className="compare-knob" aria-hidden="true">Seret</div>
       </div>
       <span className="compare-label compare-label-left">Sebelum</span>
       <span className="compare-label compare-label-right">Sesudah (Tuntas)</span>
@@ -221,7 +221,7 @@ function Breadcrumbs({report: r, back, reload}: {report: Report; back: string; r
   }
   return <nav aria-label="Breadcrumb" className="detail-breadcrumb">
     <div className="detail-crumb-links">
-      <a href={back} className="btn btn-outline btn-sm">← Kembali</a>
+      <a href={back} className="btn btn-outline btn-sm">Kembali</a>
       <a href="#peta" className="prose-link">Peta</a><span aria-hidden="true">/</span>
       <a href="#laporan" className="prose-link">Daftar Laporan</a><span aria-hidden="true">/</span>
       <span className="dossier-code">{r.id}</span>

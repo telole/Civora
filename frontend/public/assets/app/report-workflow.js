@@ -449,7 +449,7 @@
         <form id="unverify-form" class="field" style="gap: 14px;" novalidate>
           <div class="field">
             <label class="field-label" for="unverify-note">Alasan Pembatalan (Wajib)</label>
-            <textarea class="textarea" id="unverify-note" autofocus required placeholder="Jelaskan alasan pembatalan verifikasi."></textarea>
+            <textarea class="textarea" id="unverify-note" autofocus required placeholder="Contoh: Foto verifikasi menunjukkan ruas jalan lain."></textarea>
             <span class="field-error" id="unv-err" hidden></span>
           </div>
           <div style="display:flex; gap:8px; justify-content:flex-end;">
@@ -535,7 +535,7 @@
           </div>
           <div class="field">
             <label class="field-label" for="tr-reason">Alasan Pengalihan (Wajib)</label>
-            <textarea class="textarea" id="tr-reason" autofocus required placeholder="Jelaskan dasar kewenangan dinas tujuan."></textarea>
+            <textarea class="textarea" id="tr-reason" autofocus required placeholder="Contoh: Saluran ini bagian dari jaringan drainase kota."></textarea>
             <span class="field-error" id="tr-err" hidden></span>
           </div>
           <div style="display:flex; gap:8px; justify-content:flex-end;">
@@ -637,7 +637,7 @@
           </div>
           <div class="field">
             <label class="field-label" for="close-note">Catatan Penyelesaian (Wajib)</label>
-            <textarea class="textarea" id="close-note" required placeholder="Jelaskan tindakan yang telah diselesaikan di lokasi."></textarea>
+            <textarea class="textarea" id="close-note" required placeholder="Contoh: Petugas mengangkat sampah dan aliran air kembali lancar."></textarea>
             <span class="field-error" id="close-err" hidden></span>
           </div>
           <div style="display:flex; gap:8px; justify-content:flex-end;">
@@ -651,7 +651,7 @@
         const errEl = root.querySelector("#close-err");
         root.querySelector("#m-cancel").addEventListener("click", closeModal);
         root.querySelector("#use-sample-after").addEventListener("click", () => {
-          uploadedDataUrl = "assets/img/impact-after.jpg";
+          uploadedDataUrl = "assets/img/impact-after.webp";
           statusEl.textContent = "Foto bukti contoh siap digunakan.";
           errEl.hidden = true;
         });
@@ -731,7 +731,7 @@
           const errEl = root.querySelector("#disp-err");
           root.querySelector("#m-cancel").addEventListener("click", closeModal);
           root.querySelector("#use-sample-disp").addEventListener("click", () => {
-            disputePhoto = "assets/img/impact-before.jpg";
+            disputePhoto = "assets/img/impact-before.webp";
             statusEl.textContent = "Foto contoh dipilih untuk simulasi, bukan dokumentasi lapangan.";
             errEl.hidden = true;
           });
@@ -830,7 +830,7 @@
           <form id="appeal-form" class="field" style="gap: 14px;" novalidate>
             <div class="field">
               <label class="field-label" for="app-reason">Alasan Banding (Wajib)</label>
-              <textarea class="textarea" id="app-reason" autofocus required placeholder="Jelaskan alasan objek laporan merupakan fasilitas publik."></textarea>
+              <textarea class="textarea" id="app-reason" autofocus required placeholder="Contoh: Trotoar berada di jalur umum menuju halte."></textarea>
               <span class="field-error" id="app-err" hidden></span>
             </div>
             <div style="display:flex; gap:8px; justify-content:flex-end;">

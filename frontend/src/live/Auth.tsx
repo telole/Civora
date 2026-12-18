@@ -1,3 +1,4 @@
+import { sample } from './examples';
 import { useState, type FormEvent } from 'react';
 import { api, errorMessage, type LiveUser } from './api';
 import { DISTRICTS } from './regions';
@@ -20,7 +21,7 @@ function passwordValid(value: string) {
 function DistrictField({ value = '' }: { value?: string }) {
   const selected = DISTRICTS.find(d => d === value || d === 'Kec. ' + value) || value;
   return <label className="auth-field"><span className="field-label">Kecamatan (opsional)</span>
-    <select name="district" className="select" defaultValue={selected}>
+    <select name="district" className="select" defaultValue={selected || sample('Kec. Semarang Tengah')}>
       <option value="">Pilih kecamatan</option>
       {selected && !DISTRICTS.includes(selected) && <option>{selected}</option>}
       {DISTRICTS.map(d => <option key={d}>{d}</option>)}
@@ -29,7 +30,7 @@ function DistrictField({ value = '' }: { value?: string }) {
 }
 function DisplayNameField({ value = '' }: { value?: string }) {
   return <label className="auth-field"><span className="field-label">Nama tampilan</span>
-    <input className="input" name="displayName" defaultValue={value} autoComplete="nickname" minLength={2} maxLength={100} required />
+    <input className="input" name="displayName" placeholder="Contoh: Warga Taman Kota" defaultValue={value || sample('Warga Taman Kota')} autoComplete="nickname" minLength={2} maxLength={100} required />
     <small className="auth-help">Gunakan nama yang boleh terlihat di forum.</small>
   </label>;
 }
@@ -76,13 +77,13 @@ export function Auth({ register, registrationOpen, onLogin }: { register: boolea
         {register && !registrationOpen ? <p role="status" className="banner banner-info">Pendaftaran akun baru sedang ditutup. Hubungi pengelola CIVORA untuk meminta akses.</p> : <form id="auth-form" className="auth-form" method="post" onSubmit={submit}>
           {register && <DisplayNameField />}
           <label className="auth-field"><span className="field-label">Nama pengguna</span>
-            <input className="input" name="username" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false}
+            <input className="input" name="username" defaultValue={sample(register ? 'warga.baru' : 'warga.demo')} placeholder="warga.taman01" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false}
               minLength={3} maxLength={60} pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{2,59}" required />
             {register && <small className="auth-help">3–60 karakter, dimulai dengan huruf atau angka. Titik, garis bawah, dan tanda hubung juga boleh.</small>}
           </label>
           {register && <DistrictField />}
           <label className="auth-field"><span className="field-label">Kata sandi</span>
-            <input className="input" name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={register ? 12 : undefined} maxLength={128} required />
+            <input className="input" name="password" defaultValue={sample('CivoraDemo2026!')} placeholder="••••••••••••" type="password" autoComplete={register ? 'new-password' : 'current-password'} minLength={register ? 12 : undefined} maxLength={128} required />
             {register && <small className="auth-help">{passwordHelp}</small>}
           </label>
           {error && <div className="auth-error" role="alert">{error}</div>}
@@ -148,14 +149,14 @@ export function Account({ user, onUpdate, onLogout }: { user: LiveUser; onUpdate
     passwordForm={
       <form id="password-form" className="auth-form" method="post" onSubmit={save}>
         <label className="auth-field"><span className="field-label">Kata sandi saat ini</span>
-          <input className="input" type="password" name="currentPassword" maxLength={128} autoComplete="current-password" required />
+          <input className="input" type="password" name="currentPassword" defaultValue={sample('CivoraDemo2026!')} placeholder="••••••••••••" maxLength={128} autoComplete="current-password" required />
         </label>
         <label className="auth-field"><span className="field-label">Kata sandi baru</span>
-          <input className="input" type="password" name="newPassword" minLength={12} maxLength={128} autoComplete="new-password" required />
+          <input className="input" type="password" name="newPassword" defaultValue={sample('CivoraBaru2027!')} placeholder="Minimal 12 karakter" minLength={12} maxLength={128} autoComplete="new-password" required />
           <small className="auth-help">{passwordHelp}</small>
         </label>
         <label className="auth-field"><span className="field-label">Ulangi kata sandi baru</span>
-          <input className="input" type="password" name="confirmPassword" minLength={12} maxLength={128} autoComplete="new-password" required />
+          <input className="input" type="password" name="confirmPassword" defaultValue={sample('CivoraBaru2027!')} placeholder="Ulangi kata sandi baru" minLength={12} maxLength={128} autoComplete="new-password" required />
         </label>
         {feedback('password-form')}
         <button type="submit" className="btn btn-primary" disabled={!!busy}>Ubah Kata Sandi</button>

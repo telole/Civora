@@ -22,6 +22,18 @@ type program struct {
 	Closed    bool            `json:"closed"`
 	CreatedAt string          `json:"createdAt"`
 	Members   map[string]bool `json:"members"`
+	DeletedAt string          `json:"deletedAt,omitempty"`
+	DeletedBy string          `json:"deletedBy,omitempty"`
+	ArchiveID string          `json:"archiveId,omitempty"`
+}
+
+type programArchive struct {
+	ID         string  `json:"id"`
+	Program    program `json:"program"`
+	DeletedAt  string  `json:"deletedAt"`
+	DeletedBy  string  `json:"deletedBy"`
+	RestoredAt string  `json:"restoredAt,omitempty"`
+	RestoredBy string  `json:"restoredBy,omitempty"`
 }
 
 type programView struct {
@@ -29,12 +41,16 @@ type programView struct {
 	programInput
 	Closed    bool   `json:"closed"`
 	CreatedAt string `json:"createdAt"`
+	DeletedAt string `json:"deletedAt,omitempty"`
+	RestoredAt string `json:"restoredAt,omitempty"`
 	Count     int    `json:"count"`
 	Joined    bool   `json:"joined"`
 }
 
 func (p *program) view(userID string) programView {
-	return programView{p.ID, p.programInput, p.Closed, p.CreatedAt, len(p.Members), userID != "" && p.Members[userID]}
+	return programView{ID: p.ID, programInput: p.programInput, Closed: p.Closed,
+		CreatedAt: p.CreatedAt, DeletedAt: p.DeletedAt, Count: len(p.Members),
+		Joined: userID != "" && p.Members[userID]}
 }
 
 func (in *programInput) validate() error {
@@ -62,6 +78,9 @@ func (s server) programList(w http.ResponseWriter, r *http.Request) {
 			return err
 		}
 		for _, p := range all {
+			if p.DeletedAt != "" {
+				continue
+			}
 			items = append(items, p.view(u.ID))
 		}
 		return nil
@@ -73,6 +92,36 @@ func (s server) programList(w http.ResponseWriter, r *http.Request) {
 		return items[i].CreatedAt > items[j].CreatedAt
 	})
 	send(w, http.StatusOK, map[string]any{"items": items, "districts": districts}, err)
+}
+
+// Deleted programs stay in the same record store with their membership and
+// content intact. Only administrators can inspect and restore this archive.
+func (s server) programArchiveList(w http.ResponseWriter, r *http.Request) {
+	u, ok := s.signedIn(w, r, true)
+	if !ok {
+		return
+	}
+	items := []programView{}
+	err := s.app.Store.ViewContext(r.Context(), func(tx *platform.Tx) error {
+		var all []programArchive
+		if err := tx.List(programArchives, &all); err != nil {
+			return err
+		}
+		for _, archived := range all {
+			view := archived.Program.view(u.ID)
+			view.DeletedAt = archived.DeletedAt
+			view.RestoredAt = archived.RestoredAt
+			items = append(items, view)
+		}
+		return nil
+	})
+	sort.Slice(items, func(i, j int) bool {
+		if items[i].DeletedAt != items[j].DeletedAt {
+			return items[i].DeletedAt > items[j].DeletedAt
+		}
+		return items[i].ID > items[j].ID
+	})
+	send(w, http.StatusOK, map[string]any{"items": items}, err)
 }
 
 func (s server) programCreate(w http.ResponseWriter, r *http.Request) {
@@ -133,7 +182,7 @@ func (p *program) apply(userID, action string) (bool, error) {
 
 func (s server) programAction(w http.ResponseWriter, r *http.Request) {
 	action := r.PathValue("action")
-	staff := action == "open" || action == "close" || action == "edit"
+	staff := action == "open" || action == "close" || action == "edit" || action == "delete" || action == "restore"
 	u, ok := s.signedIn(w, r, staff)
 	if !ok {
 		return
@@ -163,7 +212,35 @@ func (s server) programAction(w http.ResponseWriter, r *http.Request) {
 		if !ok {
 			return missing()
 		}
-		if action == "edit" {
+		if action == "delete" {
+			if p.DeletedAt != "" {
+				return conflict("Program sudah ada di riwayat penghapusan.")
+			}
+			archive := programArchive{ID: platform.NewID("ARC-"), Program: p, DeletedAt: now(), DeletedBy: u.ID}
+			if err := tx.Put(programArchives, archive.ID, archive); err != nil {
+				return err
+			}
+			p.DeletedAt, p.DeletedBy, p.ArchiveID = archive.DeletedAt, u.ID, archive.ID
+		} else if action == "restore" {
+			if p.DeletedAt == "" {
+				return conflict("Program ini masih aktif.")
+			}
+			var archived programArchive
+			found, err := tx.Get(programArchives, p.ArchiveID, &archived)
+			if err != nil {
+				return err
+			}
+			if !found || archived.RestoredAt != "" {
+				return conflict("Riwayat program tidak dapat dipulihkan. Muat ulang daftar.")
+			}
+			archived.RestoredAt, archived.RestoredBy = now(), u.ID
+			if err := tx.Put(programArchives, archived.ID, archived); err != nil {
+				return err
+			}
+			p.DeletedAt, p.DeletedBy, p.ArchiveID = "", "", ""
+		} else if p.DeletedAt != "" {
+			return conflict("Pulihkan program dari riwayat sebelum mengubahnya.")
+		} else if action == "edit" {
 			if in.Kind != p.Kind {
 				return invalid("Jenis program tidak dapat diubah.")
 			}

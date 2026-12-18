@@ -61,7 +61,7 @@ function ApplicationForm({ service, districts }: { service: Service; districts: 
         <form id="svc-apply-form" className="field" style={{ gap: 12 }} noValidate onSubmit={submit}>
           <div className="field">
             <label className="field-label" htmlFor="svc-name">Nama contoh pemohon</label>
-            <input ref={nameRef} className="input" id="svc-name" required placeholder="Misalnya: Warga Demo" />
+            <input ref={nameRef} className="input" id="svc-name" defaultValue="Warga Taman Kota" required placeholder="Misalnya: Warga Demo" />
             <span ref={nameError} className="field-error" id="err-svc-name" hidden />
           </div>
           <div className="wilayah-pair-grid">
@@ -80,7 +80,7 @@ function ApplicationForm({ service, districts }: { service: Service; districts: 
           </div>
           <div className="field">
             <label className="field-label" htmlFor="svc-note">Rincian Keperluan Pengajuan</label>
-            <textarea ref={noteRef} className="textarea" id="svc-note" required placeholder="Jelaskan keperluan permohonan secara ringkas (min. 10 karakter)." />
+            <textarea ref={noteRef} className="textarea" id="svc-note" defaultValue={`Mohon informasi syarat dan jadwal hari Jumat untuk ${service.title}.`} required placeholder="Contoh: Bagaimana cara mengecek jadwal pelayanan hari Jumat?" />
             <span ref={noteError} className="field-error" id="err-svc-note" hidden />
           </div>
           <button type="submit" className="btn btn-primary">Simpan Pengajuan Demo</button>
@@ -120,7 +120,7 @@ function ServiceDescription({ service }: { service: Service }) {
               <strong>{`Portal Resmi ${service.agency}`}</strong>{" "}
               <div className="tag-subtle" style={{ fontSize: 12 }}>{service.officialUrl}</div>
             </div>
-            <a href={service.officialUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">{isDigital ? "Ajukan melalui situs resmi ↗" : "Buka situs resmi instansi ↗"}</a>
+            <a href={service.officialUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">{isDigital ? "Ajukan melalui situs resmi (tab baru)" : "Buka situs resmi instansi (tab baru)"}</a>
           </div>
         )}
       </div>
@@ -170,7 +170,7 @@ function ServiceDetailView({ service, districts }: { service: Service; districts
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {service.officialUrl && (
                   <a href={service.officialUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-block">
-                    {`Buka Web Resmi ${service.officialDomain || "Instansi"} ↗`}
+                    {`Buka Web Resmi ${service.officialDomain || "Instansi"}`}
                   </a>
                 )}
                 <button type="button" className="btn btn-outline btn-block" id="btn-copy-loket" onClick={copyAddress}>Salin Alamat Loket</button>

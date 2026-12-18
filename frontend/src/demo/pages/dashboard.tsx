@@ -46,26 +46,26 @@ function getDashCoverImg(r: ReportRecord) {
   if (r.afterPhoto) return r.afterPhoto;
   if (r.beforePhoto) return r.beforePhoto;
   const byId: Record<string, string> = {
-    "CVR-001": "assets/img/impact-after.jpg",
-    "CVR-002": "assets/img/report-pju.jpg",
-    "CVR-003": "assets/img/prop-mobility.jpg",
-    "CVR-004": "assets/img/impact-before.jpg",
-    "CVR-005": "assets/img/prop-community.jpg",
-    "CVR-006": "assets/img/prop-green.jpg",
-    "CVR-007": "assets/img/prop-mobility.jpg",
-    "CVR-008": "assets/img/svc-admin.jpg",
+    "CVR-001": "assets/img/impact-after.webp",
+    "CVR-002": "assets/img/report-pju.webp",
+    "CVR-003": "assets/img/prop-mobility.webp",
+    "CVR-004": "assets/img/impact-before.webp",
+    "CVR-005": "assets/img/prop-community.webp",
+    "CVR-006": "assets/img/prop-green.webp",
+    "CVR-007": "assets/img/prop-mobility.webp",
+    "CVR-008": "assets/img/svc-admin.webp",
   };
   if (byId[r.id]) return byId[r.id];
   const byCat: Record<string, string> = {
-    jalan: "assets/img/prop-mobility.jpg",
-    drainase: "assets/img/impact-before.jpg",
-    lampu: "assets/img/report-pju.jpg",
-    pju: "assets/img/report-pju.jpg",
-    lingkungan: "assets/img/prop-green.jpg",
-    fasum: "assets/img/prop-community.jpg",
-    fasilitas: "assets/img/prop-community.jpg",
+    jalan: "assets/img/prop-mobility.webp",
+    drainase: "assets/img/impact-before.webp",
+    lampu: "assets/img/report-pju.webp",
+    pju: "assets/img/report-pju.webp",
+    lingkungan: "assets/img/prop-green.webp",
+    fasum: "assets/img/prop-community.webp",
+    fasilitas: "assets/img/prop-community.webp",
   };
-  return byCat[r.category] || "assets/img/prop-community.jpg";
+  return byCat[r.category] || "assets/img/prop-community.webp";
 }
 
 interface HeaderProps {
@@ -231,7 +231,7 @@ function GuestDashboard() {
   const tuntasCount = state.reports.filter((r) => r.status === "tuntas").length;
   return (
     <div className="container airy-container">
-      <DashboardHeader greetingSub="Mode Baca Publik · Kota Semarang" displayName="Pantauan Laporan Warga" searchPlaceholder="Cari jalan, kelurahan, atau kode CVR..." quickBtnLabel="Buka Peta & Heatmap" />
+      <DashboardHeader greetingSub="Mode Baca Publik · Kota Semarang" displayName="Pantauan Laporan Warga" searchPlaceholder="Cari Pandanaran atau CVR-001..." quickBtnLabel="Buka Peta & Heatmap" />
       <CategoryCircles />
       <AreaFilters />
       <PhotoFeed heading="Laporan Terbaru Kota" />
@@ -253,7 +253,7 @@ function CitizenDashboard({ u }: UserProps) {
   return (
     <div className="container airy-container">
       {parseMarkup(renderDraftRecoveryStrip())}
-      <DashboardHeader greetingSub="Halo, selamat datang" displayName={dispName} searchPlaceholder="Cari laporan, jalan, atau kelurahan..." quickBtnLabel="Buka Peta & Heatmap" />
+      <DashboardHeader greetingSub="Halo, selamat datang" displayName={dispName} searchPlaceholder="Cari drainase atau Pandanaran..." quickBtnLabel="Buka Peta & Heatmap" />
       <CategoryCircles />
       <AreaFilters />
       <PhotoFeed heading="Laporan Sekitar Semarang" />

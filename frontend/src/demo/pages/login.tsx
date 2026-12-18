@@ -32,7 +32,7 @@ function getAuth(): AuthState {
     const initial: AuthState = {
       tab: "warga",
       step: 1,
-      phone: "",
+      phone: "812 3456 4410",
       consent: false,
       staffRole: "petugas",
       resendAt: 0,
@@ -246,7 +246,7 @@ function StaffForm({ auth: a, refresh }: FormProps) {
           ref={email}
           className="input"
           autoComplete="username"
-          placeholder="nama@[domain-dinas]"
+          placeholder="demo.petugas@example.org"
           defaultValue={`demo.${a.staffRole}@civora.id`}
         />
       </div>
@@ -307,9 +307,7 @@ function OtpForm({ auth: a, refresh }: FormProps) {
 
   function fill(code: string) {
     const fields = boxes();
-    code.split("").forEach((char, index) => {
-      if (fields[index]) fields[index].value = char;
-    });
+    fields.forEach((field, index) => { field.value = code[index] ?? ""; });
     fields[Math.min(code.length, 5)].focus();
   }
 
@@ -374,7 +372,8 @@ function OtpForm({ auth: a, refresh }: FormProps) {
             autoComplete={i === 0 ? "one-time-code" : "off"}
             aria-label={`Digit ${i + 1}`}
             key={i}
-            data-otp={i}
+            data-otp={i} placeholder={String(i + 1)}
+            defaultValue={String(i + 1)}
             onInput={(e) => {
               const el = e.currentTarget;
               el.value = el.value.replace(/\D/g, "").slice(-1);
@@ -522,7 +521,7 @@ function LoginPage() {
       <section className="auth-main" aria-labelledby="auth-heading">
         <div className="auth-topline">
           <a href="#beranda" className="auth-back">
-            &larr; Beranda
+            Beranda
           </a>
           <a href="#peta" className="auth-back">
             Lihat peta tanpa masuk

@@ -87,7 +87,7 @@ test('03 foto sanggahan tersimpan sesudah muat ulang; bukti Tuntas lama menjadi 
 test('04 verifikator tidak dapat menutup laporannya sendiri',async p=>{
   await role(p,'komunitas'); await go(p,'laporan/CVR-006');
   assert.equal(await p.locator('[data-act=close]:enabled').count(),0);
-  const result=await p.evaluate(()=>transitionReport(findReport('CVR-006'),'closed',getUser(),{afterPhoto:'assets/img/impact-after.jpg',note:'Uji validasi pemisahan peran'}));
+  const result=await p.evaluate(()=>transitionReport(findReport('CVR-006'),'closed',getUser(),{afterPhoto:'assets/img/impact-after.webp',note:'Uji validasi pemisahan peran'}));
   assert.equal(result.ok,false); assert.notEqual((await report(p,'CVR-006')).status,'tuntas');
 });
 async function transfer(p,id,target,fromRole='admin',operator) {
@@ -256,6 +256,48 @@ test('13 buat laporan baru, verifikasi Komunitas, tutup Petugas dengan unggahan 
   const afterImage=p.locator('#main-content img[src^="data:image/"]').first();
   await afterImage.waitFor({state:'visible'});
   assert.equal(await afterImage.getAttribute('src'),done.afterPhoto,'Foto yang terbuka harus persis foto yang disimpan petugas');
+});
+test('14 contoh publik dan isian demo dapat diedit tanpa menimpa draf',async p=>{
+  p.setDefaultTimeout(15000);
+  await go(p,'masuk');
+  assert.ok(await p.inputValue('#auth-phone'));
+  assert.equal(await p.isChecked('#auth-consent'),false);
+  await p.check('#auth-consent');
+  await p.click('#auth-phone-form button[type=submit]');
+  const boxes=p.locator('[data-otp]');
+  await boxes.first().waitFor();
+  assert.equal(await boxes.evaluateAll(els=>els.map(e=>e.value).join('')),'123456');
+  await boxes.first().evaluate(el=>{
+    const data=new DataTransfer();
+    data.setData('text/plain','123');
+    el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true}));
+  });
+  assert.equal(await boxes.last().inputValue(),'');
+  await go(p,'musyawarah/MSW-04');
+  assert.match(await mainText(p),/Penataan tempat duduk/);
+  assert.deepEqual(await p.evaluate(()=>[state.reports.length,state.discussions.length,state.campaigns.length,state.serviceTickets.length]),[11,6,5,4]);
+  await role(p,'warga');
+  await go(p,'lapor');
+  assert.ok(await p.inputValue('#rep-title'));
+  await p.fill('#rep-title','Judul milik pengguna');
+  await p.click('#wiz-next');
+  assert.ok(await p.inputValue('#rep-address'));
+  await p.click('#wiz-next');
+  assert.ok(await p.inputValue('#rep-desc'));
+  await p.click('#wiz-next');
+  assert.equal(await p.isChecked('#rep-consent'),false);
+  await go(p,'lapor');
+  assert.equal(await p.inputValue('#rep-title'),'Judul milik pengguna');
+  await go(p,'layanan/sidnok-adminduk');
+  assert.ok(await p.inputValue('#svc-name'));
+  assert.ok(await p.inputValue('#svc-note'));
+  await go(p,'musyawarah/MSW-04');
+  assert.ok(await p.inputValue('#comment-text'));
+  await go(p,'musyawarah');
+  await p.click('#btn-new-topic');
+  assert.ok(await p.inputValue('#top-title'));
+  assert.ok(await p.inputValue('#top-body'));
+  assert.equal(await p.inputValue('#top-hp'),'');
 });
 async function run(){
   const results=[]; const wanted=tests.filter(t=>new RegExp(values.filter,'i').test(t.title));

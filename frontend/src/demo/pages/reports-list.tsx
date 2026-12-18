@@ -79,7 +79,7 @@ function StructuredCard({ report: r }: { report: Report }) {
         <ReportSteps status={r.status} />
         <div className="rep-sketch-foot">
           <span className="tag-subtle">{r.assignedTo}</span>
-          <a href={`#laporan/${r.id}`} className="btn btn-primary btn-sm">Detail &rarr;</a>
+          <a href={`#laporan/${r.id}`} className="btn btn-primary btn-sm">Detail</a>
         </div>
       </div>
     </article>
@@ -117,7 +117,7 @@ function DirectoryFilters({ count }: { count: number }) {
   return (
     <div className="panel panel-pad dir-filter-panel">
       <label htmlFor="dir-search" className="sr-only">Cari laporan</label>
-      <input type="search" className="input" id="dir-search" placeholder="Cari jalan, kelurahan, CVR..."
+      <input type="search" className="input" id="dir-search" placeholder="Cari Pandanaran atau CVR-001..."
         defaultValue={filters.q} onInput={e => updateFilter("q", e.currentTarget.value)} />
       <DistrictFilters prefix="dir" />
       <select className="select" id="dir-cat" aria-label="Filter kategori"

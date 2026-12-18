@@ -62,7 +62,7 @@ function FilterStrip({ hasFilter }: { hasFilter: boolean }) {
   return (
     <div className="filter-strip" role="search">
       <label htmlFor="map-search" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden" }}>Cari laporan</label>
-      <input type="search" className="input" id="map-search" placeholder="Cari jalan, kelurahan, kode CVR..." defaultValue={filters.q}
+      <input type="search" className="input" id="map-search" placeholder="Cari Pandanaran atau CVR-001..." defaultValue={filters.q}
         onInput={e => updateFilter("q", e.currentTarget.value)} />
       <DistrictFilters prefix="map" />
       <select className="select" id="map-cat" aria-label="Filter kategori" defaultValue={filters.category}

@@ -69,7 +69,7 @@ export function ReportCard({ report: r, units }: { report: Report; units: Unit[]
       <div className="rep-sketch-foot">
         <Owner report={r} units={units} />
         <a href={'#laporan/' + r.id} className="btn btn-primary btn-sm" data-report-id={r.id}
-          aria-label={'Detail ' + r.title}>Detail &rarr;</a>
+          aria-label={'Detail ' + r.title}>Detail</a>
       </div>
     </div>
   </article>;

@@ -48,7 +48,7 @@ const files = ['index.html',...fs.readdirSync(path.join(orig,'assets'),{recursiv
 assert.equal(sha(files.map(f=>f+' '+fileHash(path.join(orig,f))).join('\n')),referenceHash,
   'Reference must be the original main 522fe9f index.html and assets');
 assert.equal(read(path.join(web,'civora-live.json')).mode,'live');
-const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png'};
+const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
 const reference = http.createServer((req,res)=>{
   const relative = new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
   if(!files.includes(relative))return res.writeHead(404).end();

@@ -17,6 +17,7 @@ import (
 const (
 	prefix   = "/api/v1/community"
 	programs = "community_programs"
+	programArchives = "community_program_archive"
 	topics   = "community_topics"
 	cases    = "community_moderation"
 	history  = "community_activity"
@@ -27,6 +28,7 @@ type server struct{ app *platform.App }
 func Register(mux *http.ServeMux, app *platform.App) {
 	s := server{app}
 	mux.HandleFunc("GET "+prefix+"/programs", s.programList)
+	mux.HandleFunc("GET "+prefix+"/programs/archive", s.programArchiveList)
 	mux.HandleFunc("POST "+prefix+"/programs", s.programCreate)
 	mux.HandleFunc("POST "+prefix+"/programs/{id}/{action}", s.programAction)
 	mux.HandleFunc("GET "+prefix+"/topics", s.topicList)

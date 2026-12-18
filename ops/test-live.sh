@@ -13,6 +13,7 @@ export CIVORA_QA_BIN="$work/bin"
 ( cd backend && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$CIVORA_QA_BIN/civora" ./cmd/civora && \
    CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$CIVORA_QA_BIN/civoractl" ./cmd/civoractl )
 CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$CIVORA_QA_BIN/healthcheck" ops/probe.go
+cd frontend
 VITE_CIVORA_MODE=live npm run build:live -- --outDir "$work/public"
 export CIVORA_QA_WEB="$work/public"
 node tests/live.cjs

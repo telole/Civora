@@ -1,18 +1,18 @@
+import { examplePhoto, localExamples, sample } from './examples';
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { api, errorMessage, type LiveUser } from './api';
 import { DISTRICTS, SEMARANG_WILAYAH } from './regions';
 import { CategoryIcon, categoryColors, categoryLabels, statusLabels, type Results } from './ReportVisuals';
-import { DistrictPreview, ReportModal, photoError, refresh, urgencyLabels, type ReportDetail } from './ReportWidgets';
+import { ReportModal, photoError, refresh, urgencyLabels, type ReportDetail } from './ReportWidgets';
+import { LocationPicker, privateAddress, type LocationFields } from './LocationPicker';
 
-type Fields = {
+type Fields = LocationFields & {
   title: string;
   category: string;
   urgency: string;
-  district: string;
-  kelurahan: string;
-  address: string;
   description: string;
   photo?: File;
+  photoEdited?: boolean;
 };
 type Draft = {step: number; fields: Fields};
 type DraftStore = {
@@ -142,7 +142,11 @@ function RelatedReports({fields}: {fields: Fields}) {
 
 function LocationStep({fields, update, home}: StepProps & {home: string}) {
   const district = fields.district;
-  const pick = (d: string) => {if (d !== district) update({district: d, kelurahan: ''});};
+  const pick = (d: string) => {
+    if (d === district) return;
+    const reset = district ? {point: undefined, rt: '', rw: '', address: ''} : {};
+    update({...reset, district: d, kelurahan: ''});
+  };
   return <div className="wiz-section">
     <div className="wilayah-pair-grid">
       <div className="field">
@@ -173,8 +177,8 @@ function LocationStep({fields, update, home}: StepProps & {home: string}) {
         {home && <button type="button" className="btn btn-outline btn-sm" disabled={district === home}
           onClick={() => pick(home)}>Gunakan Kecamatan Saya</button>}
       </div>
-      <DistrictPreview district={district} category={fields.category} urgency={fields.urgency} picker/>
-      <span className="field-hint">Pin hanya menandai pusat kecamatan. Patokan tidak tampil di peta publik.</span>
+      <LocationPicker fields={fields} update={update}/>
+      <span className="field-hint">Peta publik hanya menampilkan pusat kecamatan. Patokan dan koordinat disimpan bersama alamat terbatas.</span>
     </div>
     {fields.kelurahan && <RelatedReports fields={fields}/>}
   </div>;
@@ -184,6 +188,16 @@ function EvidenceStep({fields, update}: StepProps) {
   const input = useRef<HTMLInputElement>(null);
   const [warning, setWarning] = useState('');
   const [preview, setPreview] = useState('');
+  const latest = useRef(update);
+  latest.current = update;
+  useEffect(() => {
+    if (!localExamples || fields.photo || fields.photoEdited) return;
+    const c = new AbortController();
+    examplePhoto(c.signal).then(photo => {
+      if (photo && !c.signal.aborted) latest.current({photo, photoEdited:true});
+    }).catch(() => { if (!c.signal.aborted) setWarning('Foto contoh tidak tersedia.'); });
+    return () => c.abort();
+  }, [fields.photo, fields.photoEdited]);
   useEffect(() => {
     if (!fields.photo) {setPreview(''); return;}
     const url = URL.createObjectURL(fields.photo);
@@ -196,7 +210,7 @@ function EvidenceStep({fields, update}: StepProps) {
     const error = photoError(file);
     setWarning(error);
     // A rejected replacement must never silently reattach an earlier file.
-    update({photo: error ? undefined : file});
+    update({photo: error ? undefined : file, photoEdited:true});
     input.current.value = '';
   }
   return <div className="wiz-section">
@@ -236,7 +250,7 @@ function EvidenceStep({fields, update}: StepProps) {
         <span className="field-hint tabular" id="desc-count">{fields.description.length}/1600</span>
       </div>
       <textarea className="textarea" name="description" id="rep-desc" rows={4} minLength={10} maxLength={1600} required
-        placeholder="Jelaskan kondisi, perkiraan ukuran kerusakan, dan dampaknya. Jangan tulis NIK, kontak, atau identitas pribadi."
+        placeholder="Contoh: Lubang selebar 40 cm di depan halte membuat pesepeda harus menghindar. Jangan tulis NIK, kontak, atau identitas pribadi."
         value={fields.description} onChange={e => update({description: e.currentTarget.value})}/>
     </div>
   </div>;
@@ -263,7 +277,7 @@ function ReviewStep({fields, jump}: {fields: Fields; jump: (step: number) => voi
       {edit(2, 'Lokasi Wilayah')}
       <dl className="wiz-review-dl">
         <div><dt>Wilayah</dt><dd>Kel. {fields.kelurahan}, {fields.district}</dd></div>
-        <div><dt>Patokan / Alamat</dt><dd>{fields.address.trim()}</dd></div>
+        <div><dt>Patokan / Alamat</dt><dd>{privateAddress(fields)}</dd></div>
       </dl>
     </div>
     <div className="wiz-review-group">
@@ -289,7 +303,10 @@ export function Create({user}: {user: LiveUser}) {
   const {draft, save, clear, busy, setBusy} = useReportDraft();
   const home = chooseDistrict(user);
   const {fields, step} = draft || {step: 1, fields: {
-    category: 'jalan', urgency: 'normal', title: '', district: home, kelurahan: '', address: '', description: '',
+    category: 'jalan', urgency: 'normal', title: sample('Aspal berlubang di jalur pesepeda'),
+    district: sample('Kec. Semarang Tengah') || home, kelurahan: sample('Pekunden'),
+    address: sample('Depan halte di Jalan Pandanaran'),
+    description: sample('Lubang selebar 40 cm tergenang saat hujan dan menyulitkan pesepeda.'),
   } as Fields};
   const [modal, setModal] = useState<'send' | 'draft' | 'discard' | null>(null);
   const [error, setError] = useState('');
@@ -319,6 +336,7 @@ export function Create({user}: {user: LiveUser}) {
       if (!SEMARANG_WILAYAH[fields.district]?.includes(fields.kelurahan))
         return invalid('rep-kelurahan', 'Pilih kelurahan di kecamatan tersebut.');
       if (sizeOf(fields.address) < 5) return invalid('rep-address', 'Tuliskan nama jalan atau patokan lokasi minimal 5 karakter.');
+      if (sizeOf(privateAddress(fields)) > 300) return invalid('rep-address', 'Ringkas patokan agar alamat termasuk koordinat maksimal 300 karakter.');
     }
     if (step === 3 && sizeOf(fields.description) < 10)
       return invalid('rep-desc', 'Uraikan kondisi lapangan minimal 10 karakter.');
@@ -333,7 +351,8 @@ export function Create({user}: {user: LiveUser}) {
     if (busy || step !== 4 || modal !== 'send') return;
     const form = new FormData();
     form.set('title', titleFor(fields));
-    for (const key of ['category','urgency','district','kelurahan','address','description'] as const)
+    form.set('address', privateAddress(fields));
+    for (const key of ['category','urgency','district','kelurahan','description'] as const)
       form.set(key, fields[key].trim());
     if (fields.photo) form.set('photo', fields.photo);
     setBusy(true);
@@ -385,13 +404,13 @@ export function Create({user}: {user: LiveUser}) {
       <div className="wiz-footer">
         <div className="wiz-footer-left">
           {step > 1
-            ? <button type="button" className="btn btn-outline" id="wiz-prev" onClick={() => jump(step - 1)}>← Sebelumnya</button>
+            ? <button type="button" className="btn btn-outline" id="wiz-prev" onClick={() => jump(step - 1)}>Sebelumnya</button>
             : <button type="button" className="btn btn-ghost" id="btn-save-draft"
                 onClick={() => {save({step, fields}); setModal('draft');}}>Simpan Draf</button>}
         </div>
         <div className="wiz-footer-right">
           {step < 4
-            ? <button type="submit" className="btn btn-primary" id="wiz-next">Lanjut ke {steps[step].label} →</button>
+            ? <button type="submit" className="btn btn-primary" id="wiz-next">Lanjut ke {steps[step].label}</button>
             : <button type="submit" className="btn btn-action" disabled={busy}>Kirim Laporan ke CIVORA</button>}
         </div>
       </div>
@@ -400,7 +419,7 @@ export function Create({user}: {user: LiveUser}) {
       busy={busy} dismiss={() => setModal(null)}>
       <div className="wiz-review-group">
         <strong>{categoryLabels[fields.category]} · Urgensi {urgencyLabels[fields.urgency]}</strong>
-        <p>{titleFor(fields)}</p><p>{fields.address.trim()}, Kel. {fields.kelurahan}, {fields.district}</p>
+        <p>{titleFor(fields)}</p><p>{privateAddress(fields)}, Kel. {fields.kelurahan}, {fields.district}</p>
       </div>
       <p>Laporan akan masuk ke antrean verifikasi CIVORA, bukan ke kanal resmi pemerintah.</p>
       <div className="rf-buttons">

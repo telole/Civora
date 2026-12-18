@@ -16,7 +16,7 @@ function ServiceActions({ service, digital = false }: { service: Service; digita
   return (
     <div className="svc-btn-pair">
       {service.officialUrl && (
-        <a href={service.officialUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">Web Resmi ↗</a>
+        <a href={service.officialUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">Web Resmi (tab baru)</a>
       )}
       <a href={`#layanan/${service.slug}`} className="btn btn-primary btn-sm">
         {digital ? "Panduan & Simulasi" : "Syarat & Peta"}
@@ -26,10 +26,11 @@ function ServiceActions({ service, digital = false }: { service: Service; digita
 }
 
 function DigitalServiceCard({ service }: { service: Service }) {
+  const tickets = state.serviceTickets.filter(ticket => ticket.serviceSlug === service.slug);
   return (
     <article className="svc-digital-card">
       <div className="svc-digital-media">
-        <img src={service.illustration || "assets/img/svc-admin.jpg"} alt={service.title} width="380" height="240" loading="lazy" />
+        <img src={service.illustration || "assets/img/svc-admin.webp"} alt={service.title} width="380" height="240" loading="lazy" />
       </div>
       <div className="svc-digital-body">
         <div>
@@ -39,6 +40,7 @@ function DigitalServiceCard({ service }: { service: Service }) {
           </div>
           <h3 style={{ marginBottom: 6 }}>{service.title}</h3>
           <p className="svc-digital-summary">{service.summary}</p>
+          <p className="tag-subtle">Simulasi · {tickets.length} pengajuan · {tickets.filter(ticket => ticket.status === "Selesai").length} selesai</p>
           {service.officialDomain && <div className="svc-official-domain">Web resmi: <strong>{service.officialDomain}</strong></div>}
         </div>
         <div className="svc-foot svc-foot-wrap">
@@ -54,7 +56,7 @@ function CounterServiceRow({ service }: { service: Service }) {
   return (
     <div className="ledger-row" style={{ alignItems: "center" }}>
       <div className="thumb-md">
-        <img src={service.illustration || "assets/img/svc-health.jpg"} alt="" width="72" height="72" loading="lazy" />
+        <img src={service.illustration || "assets/img/svc-health.webp"} alt="" width="72" height="72" loading="lazy" />
       </div>
       <div className="ledger-main">
         <div className="ledger-top">
@@ -102,11 +104,11 @@ function ServicesView({ services, query, filter, ticketCount }: ServicesProps) {
             {["warga","komunitas","petugas"].includes(getUser().role) && <a href="#tugas" id="svc-track-link" className="btn btn-outline btn-sm" onClick={() => { ui.akunTab = "layanan"; }}>
               {getUser().role === "petugas" ? "Antrean unit saya" : "Pengajuan simulasi saya"} ({ticketCount})
             </a>}
-            <a href="https://www.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">Portal Pemkot Semarang ↗</a>
+            <a href="https://www.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">Portal Pemkot Semarang (tab baru)</a>
           </div>
         </div>
         <div className="svc-intro-art">
-          <img src="assets/img/svc-hero-wide.jpg" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="1280" height="720" fetchPriority="high" />
+          <img src="assets/img/svc-hero-wide.webp" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="1280" height="720" fetchPriority="high" />
         </div>
       </section>
 
