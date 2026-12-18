@@ -11,7 +11,7 @@ const shell = `
     <div class="intro-stage">
       <div class="intro-brand">
         <div class="intro-mark intro-mark-3d" aria-hidden="true">
-          <img src="assets/img/civora-cpin-3d.jpg" alt="" class="intro-cpin-3d" decoding="sync" fetchpriority="high" />
+          <img src="assets/img/civora-cpin-3d.webp" alt="" class="intro-cpin-3d" decoding="sync" fetchpriority="high" />
         </div>
         <p class="intro-word" aria-hidden="true">
           <span>c</span><span>i</span><span>v</span><span>o</span><span>r</span><span>a</span>

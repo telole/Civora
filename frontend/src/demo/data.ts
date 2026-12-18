@@ -239,8 +239,8 @@ const data = {
       verifierId: "komunitas-1",
       closerId: "petugas-1",
       followers: 18,
-      beforePhoto: "assets/img/impact-before.jpg",
-      afterPhoto: "assets/img/impact-after.jpg",
+      beforePhoto: "assets/img/impact-before.webp",
+      afterPhoto: "assets/img/impact-after.webp",
       transferCount: 0,
       isOverdue: false,
       escalatedToAdmin: false,
@@ -277,7 +277,7 @@ const data = {
       verifierId: "admin-1",
       closerId: null,
       followers: 24,
-      beforePhoto: "assets/img/report-pju.jpg",
+      beforePhoto: "assets/img/report-pju.webp",
       afterPhoto: null,
       transferCount: 1,
       isOverdue: true,
@@ -314,7 +314,7 @@ const data = {
       verifierId: "komunitas-1",
       closerId: null,
       followers: 15,
-      beforePhoto: "assets/img/prop-mobility.jpg",
+      beforePhoto: "assets/img/prop-mobility.webp",
       afterPhoto: null,
       transferCount: 0,
       isOverdue: false,
@@ -349,7 +349,7 @@ const data = {
       verifierId: null,
       closerId: null,
       followers: 9,
-      beforePhoto: "assets/img/prop-green.jpg",
+      beforePhoto: "assets/img/prop-green.webp",
       afterPhoto: null,
       transferCount: 0,
       isOverdue: true,
@@ -383,7 +383,7 @@ const data = {
       verifierId: "admin-1",
       closerId: null,
       followers: 11,
-      beforePhoto: "assets/img/prop-community.jpg",
+      beforePhoto: "assets/img/prop-community.webp",
       afterPhoto: null,
       transferCount: 0,
       isOverdue: false,
@@ -418,7 +418,7 @@ const data = {
       verifierId: "komunitas-1",
       closerId: null,
       followers: 6,
-      beforePhoto: "assets/img/prop-green.jpg",
+      beforePhoto: "assets/img/prop-green.webp",
       afterPhoto: null,
       transferCount: 0,
       isOverdue: false,
@@ -453,7 +453,7 @@ const data = {
       verifierId: "admin-1",
       closerId: null,
       followers: 3,
-      beforePhoto: "assets/img/prop-mobility.jpg",
+      beforePhoto: "assets/img/prop-mobility.webp",
       afterPhoto: null,
       transferCount: 0,
       isOverdue: false,
@@ -510,7 +510,7 @@ const data = {
       slug: "sidnok-adminduk",
       agencyId: "disdukcapil",
       title: "Si D'Nok — Layanan Dokumen Kependudukan Online",
-      illustration: "assets/img/svc-admin.jpg",
+      illustration: "assets/img/svc-admin.webp",
       type: "formulir_digital" as const,
       typeLabel: "Layanan Daring Resmi",
       category: "Kependudukan (Adminduk)",
@@ -534,7 +534,7 @@ const data = {
       slug: "epuskesmas-pustaka",
       agencyId: "dinkes",
       title: "e-Puskesmas (PUSTAKA) — Pendaftaran Online Puskesmas",
-      illustration: "assets/img/svc-health.jpg",
+      illustration: "assets/img/svc-health.webp",
       type: "formulir_digital" as const,
       typeLabel: "Layanan Daring Resmi",
       category: "Kesehatan Masyarakat",
@@ -558,7 +558,7 @@ const data = {
       slug: "bapenda-lakone-pbb",
       agencyId: "bapenda",
       title: "LAKONE & e-SPPT PBB-P2 — Pajak Daerah Online",
-      illustration: "assets/img/svc-admin.jpg",
+      illustration: "assets/img/svc-admin.webp",
       type: "formulir_digital" as const,
       typeLabel: "Layanan Daring Resmi",
       category: "Pajak & Retribusi Daerah",
@@ -582,7 +582,7 @@ const data = {
       slug: "dpmptsp-perizinan",
       agencyId: "dpmptsp",
       title: "Perizinan Berusaha & Non-Berusaha — DPMPTSP Semarang",
-      illustration: "assets/img/svc-hero.jpg",
+      illustration: "assets/img/svc-hero.webp",
       type: "formulir_digital" as const,
       typeLabel: "Layanan Daring Resmi",
       category: "Perizinan & Usaha",
@@ -606,7 +606,7 @@ const data = {
       slug: "mpp-semarang-mangkang",
       agencyId: "dpmptsp",
       title: "Mal Pelayanan Publik (MPP) Kota Semarang — Terminal Mangkang",
-      illustration: "assets/img/svc-hero.jpg",
+      illustration: "assets/img/svc-hero.webp",
       type: "katalog_loket" as const,
       typeLabel: "Katalog & Loket Resmi",
       category: "Layanan Terpadu Satu Atap",
@@ -630,7 +630,7 @@ const data = {
       slug: "dlh-sampah-lingkungan",
       agencyId: "dlh",
       title: "Layanan Pengelolaan Sampah, Bank Sampah & Lingkungan — DLH",
-      illustration: "assets/img/svc-waste.jpg",
+      illustration: "assets/img/svc-waste.webp",
       type: "katalog_loket" as const,
       typeLabel: "Katalog & Loket Resmi",
       category: "Kebersihan & Lingkungan Hidup",
@@ -764,7 +764,7 @@ const data = {
       scheduleLabel: "Tahap Pelaksanaan",
       progress: 65,
       linkedReportId: "CVR-002",
-      photo: "assets/img/report-pju.jpg",
+      photo: "assets/img/report-pju.webp",
       summary: "Pemeriksaan panel, penggantian lampu padam, dan penataan kabel penerangan di koridor pejalan kaki."
     },
     {
@@ -776,7 +776,7 @@ const data = {
       scheduleLabel: "Tahap Persiapan Lapangan",
       progress: 35,
       linkedReportId: "CVR-004",
-      photo: "assets/img/prop-green.jpg",
+      photo: "assets/img/prop-green.webp",
       summary: "Pengerukan sedimen saluran sekunder dan perbaikan penutup grill untuk mencegah genangan saat hujan deras."
     },
     {
@@ -788,7 +788,7 @@ const data = {
       scheduleLabel: "Survei Teknis Selesai",
       progress: 45,
       linkedReportId: "CVR-003",
-      photo: "assets/img/prop-mobility.jpg",
+      photo: "assets/img/prop-mobility.webp",
       summary: "Penambalan lubang jalan prioritas keselamatan pengendara dan perapian marka penyeberangan."
     }
   ],
@@ -814,7 +814,7 @@ const data = {
       members: 42,
       verifiedReports: 14,
       waGroupUrl: "https://chat.whatsapp.com/CivoraKomTembalangRW04",
-      photo: "assets/img/prop-green.jpg",
+      photo: "assets/img/prop-green.webp",
       description: "Relawan warga Tembalang yang membantu verifikasi lapangan laporan lingkungan, saluran drainase, dan ruang hijau."
     },
     {
@@ -825,7 +825,7 @@ const data = {
       members: 58,
       verifiedReports: 21,
       waGroupUrl: "https://chat.whatsapp.com/CivoraKomPedestrianSmg",
-      photo: "assets/img/prop-mobility.jpg",
+      photo: "assets/img/prop-mobility.webp",
       description: "Komunitas pemantau keselamatan pejalan kaki dan penerangan koridor pusat kota sekitar Simpang Lima dan Pandanaran."
     },
     {
@@ -836,7 +836,7 @@ const data = {
       members: 35,
       verifiedReports: 9,
       waGroupUrl: "https://chat.whatsapp.com/CivoraKomBalaiTlogosari",
-      photo: "assets/img/prop-community.jpg",
+      photo: "assets/img/prop-community.webp",
       description: "Pengurus kampung dan karang taruna yang mengoordinasikan perawatan taman bermain, balai RW, dan bank sampah."
     }
   ],
@@ -854,7 +854,7 @@ const data = {
       quota: 30,
       linkedReportId: "CVR-004",
       waGroupUrl: "https://chat.whatsapp.com/CivoraAksiDrainaseSmg01",
-      photo: "assets/img/svc-waste.jpg",
+      photo: "assets/img/svc-waste.webp",
       summary: "Pemetaan dan pembersihan berkala grill drainase di titik rawan genangan bersama warga dan [NAMA DINAS B]."
     },
     {
@@ -869,7 +869,7 @@ const data = {
       quota: 25,
       linkedReportId: "CVR-002",
       waGroupUrl: "https://chat.whatsapp.com/CivoraAksiPenerangan02",
-      photo: "assets/img/report-pju.jpg",
+      photo: "assets/img/report-pju.webp",
       summary: "Pendataan titik lampu padam dan penyeberangan gelap untuk diteruskan secara terstruktur ke [NAMA DINAS A]."
     }
   ]

@@ -87,7 +87,7 @@ test('03 foto sanggahan tersimpan sesudah muat ulang; bukti Tuntas lama menjadi 
 test('04 verifikator tidak dapat menutup laporannya sendiri',async p=>{
   await role(p,'komunitas'); await go(p,'laporan/CVR-006');
   assert.equal(await p.locator('[data-act=close]:enabled').count(),0);
-  const result=await p.evaluate(()=>transitionReport(findReport('CVR-006'),'closed',getUser(),{afterPhoto:'assets/img/impact-after.jpg',note:'Uji validasi pemisahan peran'}));
+  const result=await p.evaluate(()=>transitionReport(findReport('CVR-006'),'closed',getUser(),{afterPhoto:'assets/img/impact-after.webp',note:'Uji validasi pemisahan peran'}));
   assert.equal(result.ok,false); assert.notEqual((await report(p,'CVR-006')).status,'tuntas');
 });
 async function transfer(p,id,target,fromRole='admin',operator) {

@@ -323,7 +323,7 @@ export function ReportDetail({ reportId }: { reportId: string }) {
     <div className="container">
       <nav aria-label="Breadcrumb" className="detail-breadcrumb">
         <div className="detail-crumb-links">
-          <a href={u.role === "guest" ? "#peta" : "#dashboard"} className="btn btn-outline btn-sm">&larr; Kembali</a>
+          <a href={u.role === "guest" ? "#peta" : "#dashboard"} className="btn btn-outline btn-sm">Kembali</a>
           <a href="#peta" className="prose-link">Peta</a>
           <span aria-hidden="true">/</span>
           <a href="#laporan" className="prose-link">Daftar Laporan</a>

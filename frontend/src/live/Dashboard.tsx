@@ -98,7 +98,7 @@ function PhotoCard({ report: r }: { report: Report }) {
   // Only the projected closure photo is safe for this feed. An illustration
   // is visibly labelled so it can never be taken as the citizen's evidence.
   const proof = r.status === 'tuntas' && r.afterPhoto && r.afterPhoto !== failed ? r.afterPhoto : '';
-  const cover = 'assets/img/' + (covers[r.category] || covers.fasilitas) + '.jpg';
+  const cover = 'assets/img/' + (covers[r.category] || covers.fasilitas) + '.webp';
   return <a href={reportUrl(r)} className="airy-photo-card" data-report-id={r.id}>
     <div className="airy-photo-wrap">
       <img src={proof || cover} alt={proof ? 'Bukti Tuntas' : ''} width="480" height="270" loading="lazy"

@@ -88,7 +88,6 @@ export function Profile({ user, busy, logout, clearFeedback, logoutFeedback, pro
   const circle = (name: IconName) => <span className={'prof-ico-circle ' + tone}><Icon name={name} /></span>;
   const row = (icon: IconName, label: string, sub: string) => <>
     {circle(icon)}<span className="prof-row-copy"><strong>{label}</strong><small>{sub}</small></span>
-    <span className="prof-row-end"><Icon name="chev"/></span>
   </>;
   return <div className="container prof-shell">
     <h1 className="prof-page-title">Profil {title}</h1>
@@ -110,7 +109,6 @@ export function Profile({ user, busy, logout, clearFeedback, logoutFeedback, pro
       <div className="prof-qa-grid">{links.map(link => <a key={link.title} href={link.href} className="prof-qa-card">
         {circle(link.icon)}
         <span className="prof-qa-copy"><strong>{link.title}</strong><small>{link.sub}</small></span>
-        <span className={'prof-chev-circle ' + tone}><Icon name="chev"/></span>
       </a>)}</div>
     </section>
     <section className="prof-section" aria-label={settings}>

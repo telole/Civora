@@ -18,31 +18,31 @@ const serviceCards = [
     href: "#layanan/sidnok-adminduk",
     title: "Si D'Nok Adminduk",
     desc: "Informasi dokumen kependudukan digital dari Disdukcapil.",
-    img: "assets/img/svc-admin.jpg"
+    img: "assets/img/svc-admin.webp"
   },
   {
     href: "#layanan/epuskesmas-pustaka",
     title: "e-Puskesmas (PUSTAKA)",
     desc: "Pendaftaran daring dan antrean puskesmas Kota Semarang.",
-    img: "assets/img/svc-health.jpg"
+    img: "assets/img/svc-health.webp"
   },
   {
     href: "#layanan/bapenda-lakone-pbb",
     title: "LAKONE & e-SPPT PBB",
     desc: "Cek & unduh SPPT PBB-P2 serta pajak daerah Bapenda Semarang.",
-    img: "assets/img/svc-hero-wide.jpg"
+    img: "assets/img/svc-hero-wide.webp"
   },
   {
     href: "#layanan/dpmptsp-perizinan",
     title: "Perizinan DPMPTSP",
     desc: "Persyaratan dan tahapan pengajuan izin daerah.",
-    img: "assets/img/svc-hero.jpg"
+    img: "assets/img/svc-hero.webp"
   },
   {
     href: "#layanan/dlh-sampah-lingkungan",
     title: "Lingkungan & DLH",
     desc: "Pengelolaan sampah dan informasi kebersihan lingkungan.",
-    img: "assets/img/svc-waste.jpg"
+    img: "assets/img/svc-waste.webp"
   }
 ];
 
@@ -73,7 +73,7 @@ function Hero({ reports, services }: Directory) {
 
   return (
     <section className="drb-hero" aria-label="Beranda Portal CIVORA Kota Semarang">
-      <img src="assets/img/hero-semarang.jpg" alt="Koridor jalan protokol Kota Semarang" className="drb-hero-bg" fetchPriority="high" />
+      <img src="assets/img/hero-semarang.webp" alt="Koridor jalan protokol Kota Semarang" className="drb-hero-bg" fetchPriority="high" />
       <div className="drb-hero-scrim" aria-hidden="true"></div>
 
       <div className="land-wrap drb-hero-inner">
@@ -106,7 +106,7 @@ function Hero({ reports, services }: Directory) {
               <span className="drb-ring drb-ring-1"></span>
               <span className="drb-ring drb-ring-2"></span>
               <div className="drb-cpin-float">
-                <img src="assets/img/civora-cpin-3d.jpg" alt="" width="440" height="440" className="drb-cpin-3d-img" fetchPriority="high" />
+                <img src="assets/img/civora-cpin-3d.webp" alt="" width="440" height="440" className="drb-cpin-3d-img" fetchPriority="high" />
               </div>
               <span className="drb-float-dot drb-fd-1"></span>
               <span className="drb-float-dot drb-fd-2"></span>
@@ -141,7 +141,6 @@ function PublicServices({ services }: Pick<Directory, 'services'>) {
               <div className="drb-svc-media">
                 <img src={s.img} alt={s.title} width="320" height="190" loading="lazy" />
               </div>
-              <span className="drb-svc-arrow" aria-hidden="true">&rarr;</span>
             </a>
           ))}
         </div>
@@ -160,7 +159,7 @@ function PortalBanner({ user, reports, services, resolved }: Directory & { user:
             <h2 className="drb-app-title">Portal <span>CIVORA</span> Semarang</h2>
             <p>Buat laporan dalam 4 langkah mudah, lacak status secara terbuka, dan cek foto bukti tuntas langsung dari perangkat Anda.</p>
             <div className="drb-app-actions">
-              <a href="#peta" className="btn drb-btn-orange">Buka Peta Laporan &rarr;</a>
+              <a href="#peta" className="btn drb-btn-orange">Buka Peta Laporan</a>
               {!user || user.role === 'warga' ? <a href="#lapor" className="btn drb-btn-outline-light">Buat Laporan</a>
                 : <a href="#tugas" className="btn drb-btn-outline-light">Ruang Tugas</a>}
             </div>
@@ -191,13 +190,13 @@ function PortalBanner({ user, reports, services, resolved }: Directory & { user:
 // Never use intake or objection photos as public thumbnails. A category
 // illustration is labelled separately from an actual closure photograph.
 const illustrations: Record<string, string> = {
-  jalan: 'prop-mobility.jpg', drainase: 'impact-before.jpg', lampu: 'report-pju.jpg',
-  lingkungan: 'prop-green.jpg', fasilitas: 'prop-community.jpg',
+  jalan: 'prop-mobility.webp', drainase: 'impact-before.webp', lampu: 'report-pju.webp',
+  lingkungan: 'prop-green.webp', fasilitas: 'prop-community.webp',
 };
 function ReportImage({ report, featured = false }: { report: DirectoryReport; featured?: boolean }) {
   const [failed, setFailed] = useState(false);
   const proof = !failed && report.status === 'tuntas' && report.afterPhoto?.startsWith('/api/v1/reports/' + report.id + '/photos/');
-  const url = proof ? report.afterPhoto : 'assets/img/' + (illustrations[report.category] || 'prop-community.jpg');
+  const url = proof ? report.afterPhoto : 'assets/img/' + (illustrations[report.category] || 'prop-community.webp');
   return <>
     <img src={url} alt={proof ? 'Foto bukti tuntas' : ''} width={featured ? 640 : 112} height={featured ? 440 : 80}
       loading="lazy" className={featured ? undefined : 'drb-news-thumb'} onError={() => setFailed(true)} />
@@ -219,7 +218,7 @@ function ReportNews({ reports }: Pick<Directory, 'reports'>) {
       <div className="land-wrap">
         <div className="drb-split-head">
           <h2 className="drb-h2 civ-rev civ-rev-left" id="drb-news-title">Laporan &amp; Bukti <span>Terkini</span></h2>
-          <a href="#laporan" className="drb-see-all civ-rev civ-rev-right">Lihat Semua <span aria-hidden="true">&rarr;</span></a>
+          <a href="#laporan" className="drb-see-all civ-rev civ-rev-right">Lihat Semua</a>
         </div>
 
         {reports.error ? <p role="alert">{reports.error} <button type="button" className="prose-link" onClick={reports.refresh}>Coba lagi</button></p>
@@ -245,7 +244,6 @@ function ReportNews({ reports }: Pick<Directory, 'reports'>) {
                   <h3>{publicTitle(r)}</h3>
                   <small>{locationText(r)}</small>
                 </div>
-                <span className="drb-news-arrow" aria-hidden="true">&rarr;</span>
               </a>
             ))}
           </div>
@@ -258,13 +256,13 @@ function ReportNews({ reports }: Pick<Directory, 'reports'>) {
 function CommunityBanner() {
   return (
     <section className="drb-full-band" aria-label="Kolaborasi warga dan dinas">
-      <img src="assets/img/prop-community.jpg" alt="Suasana ruang publik dan interaksi warga Kota Semarang" className="drb-full-bg" loading="lazy" />
+      <img src="assets/img/prop-community.webp" alt="Suasana ruang publik dan interaksi warga Kota Semarang" className="drb-full-bg" loading="lazy" />
       <div className="drb-full-scrim" aria-hidden="true"></div>
       <div className="land-wrap drb-full-inner">
         <div className="drb-full-copy civ-rev civ-rev-left">
           <h2>Hadir di Tengah<br/><span>Warga Semarang.</span></h2>
           <p>Warga, komunitas lapangan, dan dinas teknis bekerja dalam satu alur transparan. Setiap laporan memiliki penanggung jawab jelas hingga bukti foto selesai terbit.</p>
-          <a href="#komunitas" className="btn drb-btn-orange">Kenali Komunitas &rarr;</a>
+          <a href="#komunitas" className="btn drb-btn-orange">Kenali Komunitas</a>
         </div>
       </div>
     </section>
@@ -327,7 +325,7 @@ function NetworkMap({ reports }: Pick<Directory, 'reports'>) {
           <h2 className="drb-h2 civ-rev civ-rev-left" id="drb-map-title">Jaringan laporan di seluruh<br/><span>Kota Semarang</span></h2>
           <div className="civ-rev civ-rev-right drb-map-cta-col">
             <p>Mencakup <strong>{DISTRICTS.length} kecamatan</strong> dan <strong>{villageCount} kelurahan</strong>. Pin menunjukkan jumlah laporan di pusat kecamatan, bukan alamat pelapor.</p>
-            <a href="#peta" className="btn drb-btn-orange btn-sm">Buka Peta Interaktif &rarr;</a>
+            <a href="#peta" className="btn drb-btn-orange btn-sm">Buka Peta Interaktif</a>
           </div>
         </div>
 
@@ -348,14 +346,14 @@ function PublicInformation() {
           <span className="drb-info-kicker">Transparansi &amp; Bantuan</span>
           <h2 className="drb-h2" id="drb-info-title">Informasi Publik.<br/><span>Mudah Diakses.</span></h2>
           <p className="drb-head-sub" style={{ marginTop: 10, marginBottom: 18 }}>Cek laporan per kecamatan, temukan kampanye relawan, dan ikuti diskusi warga Semarang.</p>
-          <a href="#analitik" className="btn drb-btn-orange btn-sm">Lihat Data Wilayah &rarr;</a>
+          <a href="#analitik" className="btn drb-btn-orange btn-sm">Lihat Data Wilayah</a>
         </div>
 
         <div className="drb-info-list">
-          <a href="#analitik" className="drb-info-row civ-rev civ-rev-right" style={stagger(0)}><span>Sebaran &amp; Analitik 16 Kecamatan</span><span aria-hidden="true">&rarr;</span></a>
-          <a href="#layanan" className="drb-info-row civ-rev civ-rev-right" style={stagger(70)}><span>Layanan Harian</span><span aria-hidden="true">&rarr;</span></a>
-          <a href="#komunitas/kampanye" className="drb-info-row civ-rev civ-rev-right" style={stagger(140)}><span>Kampanye &amp; Relawan</span><span aria-hidden="true">&rarr;</span></a>
-          <a href="#musyawarah" className="drb-info-row civ-rev civ-rev-right" style={stagger(210)}><span>Forum Warga</span><span aria-hidden="true">&rarr;</span></a>
+          <a href="#analitik" className="drb-info-row civ-rev civ-rev-right" style={stagger(0)}><span>Sebaran &amp; Analitik 16 Kecamatan</span></a>
+          <a href="#layanan" className="drb-info-row civ-rev civ-rev-right" style={stagger(70)}><span>Layanan Harian</span></a>
+          <a href="#komunitas/kampanye" className="drb-info-row civ-rev civ-rev-right" style={stagger(140)}><span>Kampanye &amp; Relawan</span></a>
+          <a href="#musyawarah" className="drb-info-row civ-rev civ-rev-right" style={stagger(210)}><span>Forum Warga</span></a>
         </div>
       </div>
     </section>
@@ -372,7 +370,7 @@ function Commitment() {
           <p>Metadata EXIF foto dibersihkan otomatis demi privasi pelapor. Verifikator tidak diperbolehkan menutup tuntas laporan yang diverifikasinya sendiri.</p>
         </div>
         <div className="drb-quote-art civ-rev civ-rev-up">
-          <img src="assets/img/svc-hero-wide.jpg" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="960" height="540" loading="lazy" />
+          <img src="assets/img/svc-hero-wide.webp" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="960" height="540" loading="lazy" />
         </div>
       </div>
     </section>

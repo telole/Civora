@@ -176,7 +176,7 @@
       const id = "CVR-" + String(model.reports.length + 1).padStart(3, "0");
       const day = "2026-12-" + (10 + i);
       const at = day + " 08:00";
-      const photo = ["prop-community.jpg", "prop-green.jpg", "svc-waste.jpg"][i];
+      const photo = ["prop-community.webp", "prop-green.webp", "svc-waste.webp"][i];
       model.reports.push({
         id, category, title, description, district, kelurahan, address, lat, lng,
         urgency: "normal", status: "diterima", createdAt: at, updatedAt: at,
@@ -317,7 +317,7 @@
       // Older v9 data sometimes left a previous closure in the live photo slot.
       // Archive only evidence actually present; lost legacy dispute photos cannot be reconstructed.
       for (const r of parsed.reports) {
-        if (!DATA.REPORTS.some(seed => seed.id === r.id) && r.beforePhoto === "assets/img/prop-mobility.jpg") r.beforePhoto = null;
+        if (!DATA.REPORTS.some(seed => seed.id === r.id) && r.beforePhoto === "assets/img/prop-mobility.webp") r.beforePhoto = null;
         if (r.reopenCount > 0 && r.status !== "tuntas" && r.afterPhoto && !r.evidenceHistory?.length) {
           const last = [...(r.timeline || [])].reverse();
           const closure = last.find(ev => ev.status === "tuntas");

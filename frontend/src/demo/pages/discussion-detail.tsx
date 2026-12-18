@@ -528,7 +528,7 @@ function DiscussionDetail({ topic }: { topic: Discussion }) {
     <div className="container">
       <nav aria-label="Breadcrumb" className="detail-breadcrumb">
         <div className="detail-crumb-links">
-          <a href="#musyawarah" className="btn btn-secondary btn-sm">&larr; Semua Topik</a>
+          <a href="#musyawarah" className="btn btn-secondary btn-sm">Semua Topik</a>
           <span className="dossier-code">{topic.id}</span>
           <span className="badge badge-diverifikasi">{topic.district}</span>
           {topic.linkedReportId && <a href={`#laporan/${topic.linkedReportId}`} className="dossier-code">Terkait {topic.linkedReportId}</a>}

@@ -50,7 +50,7 @@ function readDraft(): Draft {
     urgency: (rawSaved && rawSaved.urgency) ? rawSaved.urgency : "normal",
     title: rawSaved?.title ?? "Aspal berlubang di depan halte Pandanaran",
     description: rawSaved?.description ?? "Lubang selebar 40 cm di dekat halte tergenang saat hujan. Pengendara sepeda harus berbelok untuk menghindarinya.",
-    photoDataUrl: rawSaved ? rawSaved.photoDataUrl ?? "" : "assets/img/prop-mobility.jpg"
+    photoDataUrl: rawSaved ? rawSaved.photoDataUrl ?? "" : "assets/img/prop-mobility.webp"
   };
 }
 
@@ -444,7 +444,7 @@ function EvidenceStep({ draft, update }: StepProps) {
               <p>Format JPG/PNG. EXIF kamera &amp; GPS otomatis dihapus demi privasi.</p>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginTop: 4 }}>
                 <label htmlFor="rep-photo" className="btn btn-primary btn-sm" style={{ cursor: "pointer" }}>Pilih Foto dari Perangkat</label>
-                <button type="button" className="btn btn-outline btn-sm" id="btn-sample-photo" onClick={() => update({ photoDataUrl: "assets/img/report-pju.jpg" })}>Pakai Foto Contoh</button>
+                <button type="button" className="btn btn-outline btn-sm" id="btn-sample-photo" onClick={() => update({ photoDataUrl: "assets/img/report-pju.webp" })}>Pakai Foto Contoh</button>
               </div>
             </div>
           )}
@@ -616,7 +616,7 @@ function ReportWizard() {
         <div className="wiz-footer">
           <div className="wiz-footer-left">
             {step > 1
-              ? <button type="button" className="btn btn-outline" id="wiz-prev" onClick={() => jump(step - 1)}>&larr; Sebelumnya</button>
+              ? <button type="button" className="btn btn-outline" id="wiz-prev" onClick={() => jump(step - 1)}>Sebelumnya</button>
               : <button type="button" className="btn btn-ghost" id="btn-save-draft" onClick={() => {
                   update({});
                   showToast("Draf laporan tersimpan di perangkat Anda.");
@@ -624,7 +624,7 @@ function ReportWizard() {
           </div>
           <div className="wiz-footer-right">
             {step < 4
-              ? <button type="button" className="btn btn-primary" id="wiz-next" onClick={next}>Lanjut ke {STEPS[step].label} &rarr;</button>
+              ? <button type="button" className="btn btn-primary" id="wiz-next" onClick={next}>Lanjut ke {STEPS[step].label}</button>
               : <button type="submit" className="btn btn-action">Kirim Laporan Demo</button>}
           </div>
         </div>

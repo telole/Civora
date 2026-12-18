@@ -79,7 +79,7 @@ function StructuredCard({ report: r }: { report: Report }) {
         <ReportSteps status={r.status} />
         <div className="rep-sketch-foot">
           <span className="tag-subtle">{r.assignedTo}</span>
-          <a href={`#laporan/${r.id}`} className="btn btn-primary btn-sm">Detail &rarr;</a>
+          <a href={`#laporan/${r.id}`} className="btn btn-primary btn-sm">Detail</a>
         </div>
       </div>
     </article>

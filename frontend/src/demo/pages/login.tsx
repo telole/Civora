@@ -521,7 +521,7 @@ function LoginPage() {
       <section className="auth-main" aria-labelledby="auth-heading">
         <div className="auth-topline">
           <a href="#beranda" className="auth-back">
-            &larr; Beranda
+            Beranda
           </a>
           <a href="#peta" className="auth-back">
             Lihat peta tanpa masuk

@@ -130,7 +130,7 @@ function Directory({ user, query }: { user: Viewer; query: string }) {
           <a href="https://www.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">Portal Pemkot Semarang (tab baru)</a>
         </div>
       </div>
-      <div className="svc-intro-art"><img src="assets/img/svc-hero-wide.jpg" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="1280" height="720" fetchPriority="high" /></div>
+      <div className="svc-intro-art"><img src="assets/img/svc-hero-wide.webp" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="1280" height="720" fetchPriority="high" /></div>
     </section>
     <div className="filter-select-row">
       <label className="filter-select-lbl" htmlFor="svc-type-select">Jenis Layanan</label>

@@ -30,7 +30,7 @@ function DigitalServiceCard({ service }: { service: Service }) {
   return (
     <article className="svc-digital-card">
       <div className="svc-digital-media">
-        <img src={service.illustration || "assets/img/svc-admin.jpg"} alt={service.title} width="380" height="240" loading="lazy" />
+        <img src={service.illustration || "assets/img/svc-admin.webp"} alt={service.title} width="380" height="240" loading="lazy" />
       </div>
       <div className="svc-digital-body">
         <div>
@@ -56,7 +56,7 @@ function CounterServiceRow({ service }: { service: Service }) {
   return (
     <div className="ledger-row" style={{ alignItems: "center" }}>
       <div className="thumb-md">
-        <img src={service.illustration || "assets/img/svc-health.jpg"} alt="" width="72" height="72" loading="lazy" />
+        <img src={service.illustration || "assets/img/svc-health.webp"} alt="" width="72" height="72" loading="lazy" />
       </div>
       <div className="ledger-main">
         <div className="ledger-top">
@@ -108,7 +108,7 @@ function ServicesView({ services, query, filter, ticketCount }: ServicesProps) {
           </div>
         </div>
         <div className="svc-intro-art">
-          <img src="assets/img/svc-hero-wide.jpg" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="1280" height="720" fetchPriority="high" />
+          <img src="assets/img/svc-hero-wide.webp" alt="Ilustrasi pelayanan warga terpadu Kota Semarang" width="1280" height="720" fetchPriority="high" />
         </div>
       </section>
 

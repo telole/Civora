@@ -651,7 +651,7 @@
         const errEl = root.querySelector("#close-err");
         root.querySelector("#m-cancel").addEventListener("click", closeModal);
         root.querySelector("#use-sample-after").addEventListener("click", () => {
-          uploadedDataUrl = "assets/img/impact-after.jpg";
+          uploadedDataUrl = "assets/img/impact-after.webp";
           statusEl.textContent = "Foto bukti contoh siap digunakan.";
           errEl.hidden = true;
         });
@@ -731,7 +731,7 @@
           const errEl = root.querySelector("#disp-err");
           root.querySelector("#m-cancel").addEventListener("click", closeModal);
           root.querySelector("#use-sample-disp").addEventListener("click", () => {
-            disputePhoto = "assets/img/impact-before.jpg";
+            disputePhoto = "assets/img/impact-before.webp";
             statusEl.textContent = "Foto contoh dipilih untuk simulasi, bukan dokumentasi lapangan.";
             errEl.hidden = true;
           });

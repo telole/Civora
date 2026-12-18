@@ -25,7 +25,7 @@ const path = require('node:path');
     const go=async id=>{await page.goto(base+'#laporan/'+id);await page.locator('.detail-breadcrumb').waitFor();};
     const data=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('civora_mockup_state_v9')));
     const report=async id=>(await data()).reports.find(r=>r.id===id);
-    const id='CVR-001', file=path.resolve('public/assets/img/impact-before.jpg');
+    const id='CVR-001', file=path.resolve('public/assets/img/impact-before.webp');
     async function reopen(round, checkQuota=false) {
       await as('warga');await go(id);
       await page.click('#btn-dispute');await page.setInputFiles('#disp-photo',file);

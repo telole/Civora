@@ -239,7 +239,17 @@ function Shell({ user, path, route = path, unread, children, queues }: Props & {
         <div className="topbar-start">
           {!landing && <button type="button" id="sidebar-open-btn" className="icon-btn mobile-only-btn portal-only" onClick={() => setDrawer(true)}
             aria-expanded={drawer} aria-controls="portal-sidebar" ref={menuBtn} aria-label="Buka menu modul"><Icon name="menu" size={20} weight={2.2} /></button>}
-          <a href="#beranda" className="brand" aria-label="Beranda CIVORA Kota Semarang">
+          <a
+            href="#beranda"
+            className="brand"
+            aria-label="Beranda CIVORA Kota Semarang"
+            onClick={landing ? e => {
+              e.preventDefault();
+              if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+              window.scrollTo(0, 0);
+              location.reload();
+            } : undefined}
+          >
             <Logo /><span className="brand-text"><span className="brand-name">civora</span><span className="brand-sub">Kota Semarang</span></span>
           </a>
         </div>

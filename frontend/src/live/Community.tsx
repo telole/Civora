@@ -170,7 +170,7 @@ function ProgramCard({ entry, user, reload }: { entry: Program; user: LiveUser |
   const district = "Kec. " + entry.district;
   return <article className={volunteer ? "svc-digital-card" : "panel live-group-card"} data-program={entry.id}>
     <div className="svc-digital-media live-program-cover">
-      <img src={"assets/img/" + cover(entry) + ".jpg"} alt="" width="400" height="225" loading="lazy" />
+      <img src={"assets/img/" + cover(entry) + ".webp"} alt="" width="400" height="225" loading="lazy" />
       <span>Ilustrasi</span>
     </div>
     <div className={volunteer ? "svc-digital-body" : "live-group-body"}>

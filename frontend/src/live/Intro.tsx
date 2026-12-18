@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
-const INTRO_MARK = 'assets/img/civora-cpin-3d.jpg';
+const INTRO_MARK = 'assets/img/civora-cpin-3d.webp';
 const SEEN = 'civora_live_intro_seen';
 
 // The original curtain and C-pin hand-off, limited to the presentation
